@@ -51,9 +51,17 @@ Chữ & khoảng cách
 3. THÀNH PHẦN GIAO DIỆN TIÊU BIỂU
 ---------------------------------
 - Logo: la bàn tròn — vòng đỏ #d9735a, tâm vàng #e9c77a trên nền xanh đậm.
-- Header 2 tầng: thanh trên (logo + nút âm thanh + chuông thông báo có badge
+- Header 2 tầng: thanh trên (logo + nút âm thanh núi rừng + chuông thông báo có badge
   đỏ san hô + menu tài khoản); thanh dưới là điều hướng theo vai trò, mục
   đang xem tô nền vàng #e9c77a chữ xanh đậm.
+- Nền rừng động (.fx-forest, toàn trang): bầu trời chuyển sắc, núi xa/gần trôi
+  chậm, sương bay, hai hàng thông thập tùng, đom đóm; tự đổi sắc theo theme
+  tối/sáng; lớp phủ dịu giúp chữ luôn đọc được.
+- Hero trang chủ: khối chữ kính mờ (.hero-copy) + sân khấu rừng SVG động
+  (.forest-stage, 600×460): Robinson đứng giữa rừng thông lúc bình minh, đội mũ
+  vàng #e9c77a, áo san hô #d9735a, đeo ba lô, cầm bản đồ + la bàn và kính viễn
+  vọng; lửa trại lập lòe + tàn lửa bay, đom đóm, chim lượn, lá rơi, thông đung
+  đưa; nút “Bật âm thanh núi rừng” kèm thanh sóng nhạc (.forest-sound).
 - Thẻ (.card): nền --card, viền --line, bo --radius, tiêu đề Be Vietnam Pro 800.
 - Nút: chính (nền vàng, chữ xanh đậm), ghost (viền), info/ok/danger/dark,
   kích thước sm/xs/big/block.
@@ -66,8 +74,12 @@ Chữ & khoảng cách
 - Bản đồ: Leaflet + tiles OSM; tỉnh tô theo 9 vùng; tooltip nền #163836
   viền #e9c77a; ghim địa danh có nhãn; nút chế độ tô dạng pill.
 - Bạn đồng hành Robinson: nhân vật góc dưới kèm bong bóng gợi ý ngắn.
+- Âm thanh núi rừng (Web Audio, không cần tệp): suối róc rách, gió lùa rừng
+  thông, lá xào xạc, tiếng chim hót ngẫu nhiên (trái/phải) và hợp âm trầm ấm;
+  bật/tắt ở hero trang chủ, header (khi đăng nhập) hoặc Cài đặt, lưu
+  geoatlas_sound; bật lại ở thao tác chạm/phím đầu tiên sau khi đã chọn.
 - Chuyển động nhẹ: nhấp ghim, thanh tiến độ chạy, toast trượt vào, hover
-  nâng thẻ; tôn trọng prefers-reduced-motion.
+  nâng thẻ, nền rừng trôi, sân khấu rừng động; tôn trọng prefers-reduced-motion.
 
 4. LUỒNG MÀN HÌNH (23 trang)
 ----------------------------
@@ -81,8 +93,9 @@ Lỗi:     403 (sai quyền) · 404 (không tồn tại)
 
 5. GHI CHÚ
 ----------
-- Ảnh: assets/images/hero.jpg (hero trang chủ) và assets/images/zones/*
-  (minh họa vùng đất trong thẻ địa danh, bài học).
+- Ảnh: assets/images/zones/* (minh họa vùng đất trong thẻ địa danh, bài học).
+  Hero trang chủ dùng sân khấu rừng SVG động vẽ trực tiếp trong index.html
+  (assets/images/hero.jpg vẫn được giữ làm ảnh mặc định khi thêm vùng mới).
 - Icon: bộ SVG inline 24×24, nét 2, đầu nét tròn (GeoApp.icon) — không phụ
   thuộc thư viện icon ngoài.
 - Thiết kế đáp ứng breakpoint tại css/responsive.css (≤ 1024px tablet,

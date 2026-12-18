@@ -4,6 +4,7 @@
 
 @media (max-width: 1024px) {
   .hero-art img { height: 400px; }
+  .hero-art .forest-stage { height: 400px; }
   .map-layout { grid-template-columns: 1fr 290px; }
   .layers-layout { grid-template-columns: 270px 1fr; }
   .cards4 { grid-template-columns: repeat(2, 1fr); }
@@ -25,6 +26,7 @@
   .hero { padding-top: 28px; }
   .hero-grid { grid-template-columns: 1fr; gap: 24px; }
   .hero-art img { height: 320px; }
+  .hero-art .forest-stage { height: 360px; }
   .hero-art .stamp { left: 10px; bottom: 12px; }
   .hero .lead { font-size: 15.5px; }
 
@@ -85,6 +87,12 @@
   .vchart .vcol span { font-size: 9.5px; }
   .hero .mini-facts { gap: 14px; }
   .hero-art img { height: 240px; }
+  .hero-art .forest-stage { height: 300px; }
+  .hero-copy { padding: 20px 18px 18px; }
+  .forest-sound { left: 10px; top: 10px; padding: 7px 11px; font-size: 11.5px; }
+  .fx-flies { display: none; }
+  .fx-pines-back { height: 26vh; }
+  .fx-pines-front { height: 20vh; }
   .otp-inputs input { width: 40px; height: 48px; font-size: 19px; }
   .modal-backdrop { padding: 14px 10px; }
   .modal .mhead, .modal .mbody, .modal .mfoot { padding-left: 16px; padding-right: 16px; }

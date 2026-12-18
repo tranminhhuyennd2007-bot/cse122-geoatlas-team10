@@ -799,6 +799,91 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .leaflet-popup-content .pp-desc { margin: 0; font-size: 13px; }
 .map-fallback-note { margin-top: 8px; }
 
+/* ============================================================
+   Rừng núi động (nền toàn trang) + sân khấu rừng ở hero + âm thanh núi rừng
+   ============================================================ */
+:root { --fx-wash: rgba(27, 41, 39, .42); --fx-veil-top: rgba(22, 48, 46, .5); --fx-veil-bot: rgba(27, 41, 39, .82); }
+[data-theme="light"] { --fx-wash: rgba(244, 239, 225, .72); --fx-veil-top: rgba(244, 239, 225, .5); --fx-veil-bot: rgba(244, 239, 225, .88); }
+
+.fx-forest { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .52; background: linear-gradient(180deg, rgba(10, 32, 32, .5), rgba(27, 41, 39, 0) 36%, rgba(27, 41, 39, 0) 68%, rgba(12, 30, 29, .55)); }
+.fx-forest::after { content: ""; position: absolute; inset: 0; z-index: 5; background: var(--fx-wash); }
+.fx-forest > * { position: absolute; }
+.fx-glow { inset: 0; background: radial-gradient(640px 380px at 78% 6%, rgba(240, 189, 118, .18), transparent 65%), radial-gradient(760px 460px at 10% 118%, rgba(0, 180, 216, .08), transparent 60%); }
+.fx-ridge { left: -4%; width: 108%; }
+.fx-ridge svg { display: block; width: 100%; height: 100%; }
+.fx-ridge-far { bottom: 14vh; height: 46vh; opacity: .5; animation: fxDrift 52s ease-in-out infinite alternate; }
+.fx-ridge-mid { bottom: 11vh; height: 38vh; opacity: .62; animation: fxDrift 40s ease-in-out infinite alternate-reverse; }
+.fx-mist { left: -25%; width: 150%; height: 32vh; background: radial-gradient(42% 46% at 32% 52%, rgba(236, 227, 203, .16), transparent 72%), radial-gradient(36% 42% at 68% 44%, rgba(236, 227, 203, .11), transparent 72%); animation: fxMist 34s ease-in-out infinite alternate; }
+.fx-mist-1 { bottom: 24vh; }
+.fx-mist-2 { bottom: 17vh; opacity: .8; animation-duration: 46s; animation-direction: alternate-reverse; }
+.fx-pines { left: -15%; width: 130%; bottom: -2px; }
+.fx-pines svg { display: block; width: 100%; height: 100%; }
+.fx-pines-back { height: 32vh; opacity: .58; animation: fxSwayTrees 30s ease-in-out infinite alternate; }
+.fx-pines-front { left: -20%; width: 140%; height: 24vh; opacity: .9; animation: fxSwayTrees 22s ease-in-out infinite alternate-reverse; }
+.fx-flies { inset: 0; }
+.fx-flies span { position: absolute; left: var(--x); top: var(--y); width: 4px; height: 4px; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 10px 2px rgba(255, 224, 138, .75); opacity: .2; animation: fxFly var(--t) ease-in-out infinite alternate; animation-delay: var(--d); }
+.fx-veil { inset: 0; z-index: 6; background: linear-gradient(180deg, var(--fx-veil-top), transparent 22%, transparent 64%, var(--fx-veil-bot)); }
+body[data-page="index"] .fx-forest { opacity: .88; }
+@keyframes fxDrift { from { transform: translateX(-1.6%); } to { transform: translateX(1.6%); } }
+@keyframes fxMist { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@keyframes fxSwayTrees { from { transform: translateX(-2.2%); } to { transform: translateX(2.2%); } }
+@keyframes fxFly { 0% { transform: translate(0, 0) scale(.7); opacity: .1; } 45% { opacity: .9; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: .15; } }
+
+.hero-copy { position: relative; background: linear-gradient(160deg, rgba(22, 48, 46, .84), rgba(22, 48, 46, .62)); border: 1px solid rgba(233, 199, 122, .22); border-radius: var(--radius-lg); padding: 28px 30px 26px; box-shadow: var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+[data-theme="light"] .hero-copy { background: linear-gradient(160deg, rgba(255, 253, 246, .92), rgba(255, 253, 246, .74)); border-color: rgba(176, 126, 28, .28); }
+
+/* Sân khấu rừng trong hero */
+.forest-stage { position: relative; height: 460px; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; background: #0c2426; isolation: isolate; }
+.fs-svg { width: 100%; height: 100%; display: block; }
+.fs-svg .fs-rays { transform-box: view-box; transform-origin: 438px 128px; animation: fsSpin 90s linear infinite; }
+.fs-svg .fs-star { transform-box: fill-box; transform-origin: 50% 50%; animation: fsTwinkle 3.6s ease-in-out infinite alternate; }
+.fs-svg .fs-mist-a { animation: fsMistA 26s ease-in-out infinite alternate; }
+.fs-svg .fs-mist-b { animation: fsMistB 34s ease-in-out infinite alternate; }
+.fs-svg .fs-pine { transform-box: fill-box; transform-origin: 50% 100%; animation: fsSway 6.5s ease-in-out infinite alternate; }
+.fs-svg .fs-fire-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: fsGlow 3.2s ease-in-out infinite alternate; }
+.fs-svg .fs-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: fsFlicker 1s ease-in-out infinite alternate; }
+.fs-svg .fs-flame.f2 { animation-duration: .8s; animation-delay: -.3s; }
+.fs-svg .fs-flame.f3 { animation-duration: .62s; animation-delay: -.15s; }
+.fs-svg .fs-ember { animation: fsEmber 3.2s linear infinite; }
+.fs-svg .fs-robinson { transform-box: fill-box; transform-origin: 50% 100%; animation: fsBob 3.4s ease-in-out infinite; }
+.fs-svg .fs-blink { transform-box: fill-box; transform-origin: 50% 50%; animation: fsBlink 5.2s infinite; }
+.fs-svg .fs-fly { transform-box: fill-box; transform-origin: 50% 50%; animation: fsFly 6s ease-in-out infinite alternate; }
+.fs-svg .fs-bird { animation: fsBird 28s linear infinite; }
+.fs-svg .fs-bird.b2 { animation-duration: 36s; animation-delay: -13s; }
+.fs-svg .fs-leaf { animation: fsLeaf 16s linear infinite; }
+.fs-svg .fs-leaf.l2 { animation-duration: 21s; animation-delay: -9s; }
+body.sound-on .fs-svg .fs-fire-glow { animation-duration: 1.7s; }
+body.sound-on .fs-svg .fs-flame { animation-duration: .72s; }
+body.sound-on .fs-svg .fs-flame.f2 { animation-duration: .58s; }
+body.sound-on .fs-svg .fs-flame.f3 { animation-duration: .46s; }
+
+@keyframes fsSpin { to { transform: rotate(360deg); } }
+@keyframes fsTwinkle { 0% { opacity: .25; transform: scale(.8); } 100% { opacity: 1; transform: scale(1.15); } }
+@keyframes fsMistA { from { transform: translateX(-38px); } to { transform: translateX(42px); } }
+@keyframes fsMistB { from { transform: translateX(36px); } to { transform: translateX(-40px); } }
+@keyframes fsSway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.5deg); } }
+@keyframes fsGlow { from { opacity: .68; transform: scale(.9); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes fsFlicker { 0% { transform: scale(1, 1) skewX(0deg); } 50% { transform: scale(.93, 1.07) skewX(-2.5deg); } 100% { transform: scale(1.05, .95) skewX(2deg); } }
+@keyframes fsEmber { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(var(--ex, 6px), -54px); opacity: 0; } }
+@keyframes fsBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+@keyframes fsBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes fsFly { 0% { transform: translate(0, 0); opacity: .25; } 50% { opacity: 1; } 100% { transform: translate(var(--fx, 10px), var(--fy, -14px)); opacity: .3; } }
+@keyframes fsBird { 0% { transform: translate(-70px, 6px); opacity: 0; } 8% { opacity: .85; } 50% { transform: translate(280px, -18px); opacity: .85; } 92% { opacity: .7; } 100% { transform: translate(660px, 4px); opacity: 0; } }
+@keyframes fsLeaf { 0% { transform: translate(0, -40px) rotate(0deg); opacity: 0; } 8% { opacity: .9; } 88% { opacity: .8; } 100% { transform: translate(-90px, 480px) rotate(340deg); opacity: 0; } }
+
+/* Nút bật/tắt âm thanh núi rừng trên sân khấu */
+.forest-sound { position: absolute; left: 16px; top: 16px; z-index: 4; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(233, 199, 122, .55); background: rgba(13, 34, 32, .84); color: #f4efe1; font-family: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .01em; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0, 0, 0, .28); transition: background .2s, border-color .2s, transform .2s; }
+.forest-sound:hover { background: rgba(22, 48, 46, .96); border-color: var(--yellow); transform: translateY(-1px); }
+.forest-sound:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.forest-sound[aria-pressed="true"] { border-color: var(--ok); }
+.forest-sound .eq { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 13px; }
+.forest-sound .eq i { display: block; width: 3px; height: 13px; border-radius: 2px; background: var(--yellow); transform-origin: bottom; transform: scaleY(.35); transition: transform .25s; }
+.forest-sound[aria-pressed="true"] .eq i { background: var(--ok); animation: fsEq .8s ease-in-out infinite alternate; }
+.forest-sound[aria-pressed="true"] .eq i:nth-child(2) { animation-delay: -.25s; animation-duration: .66s; }
+.forest-sound[aria-pressed="true"] .eq i:nth-child(3) { animation-delay: -.45s; animation-duration: .74s; }
+.forest-sound[aria-pressed="true"] .eq i:nth-child(4) { animation-delay: -.15s; animation-duration: .6s; }
+@keyframes fsEq { from { transform: scaleY(.28); } to { transform: scaleY(1); } }
+
 /* Print-ish hidden helpers */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }

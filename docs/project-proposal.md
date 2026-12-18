@@ -129,7 +129,7 @@ Bổ sung: **giao – chấm – phản hồi** (`teacher-assignment.html`, `stu
 2. **Robinson đồng hành**: nhân vật xuất hiện trên nhiều trang với gợi ý ngắn theo bối cảnh, tạo cảm giác phiêu lưu.
 3. **Lớp chồng “sống”**: thay đổi của Admin/Giáo viên (bảng màu, bậc, tắt lớp, ẩn vùng) phản ánh ngay ở phía học sinh.
 4. **Mô phỏng trung thực vòng đời tài khoản**: đăng ký giáo viên → chờ duyệt → duyệt/từ chối; khóa/mở khóa; quên mật khẩu OTP; quyền được bảo vệ (không tự khóa, còn admin cuối cùng).
-5. **Cá nhân hóa & thẩm mỹ nhất quán**: theme tối/sáng, âm thanh môi trường Web Audio, màu đại diện, chuyển động nhẹ, bố cục theo cảm hứng Canva demo (xanh rêu đậm, vàng cát, đỏ san hô, font Be Vietnam Pro).
+5. **Cá nhân hóa & thẩm mỹ nhất quán**: theme tối/sáng, nền rừng núi động toàn trang, sân khấu rừng SVG động ở hero với Robinson giữa rừng thông và âm thanh núi rừng Web Audio (suối – gió rừng – chim hót), màu đại diện, chuyển động nhẹ, bố cục theo cảm hứng Canva demo (xanh rêu đậm, vàng cát, đỏ san hô, font Be Vietnam Pro).
 
 ---
 

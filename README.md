@@ -18,7 +18,8 @@ GeoAtlas là website nhiều trang, nhiều vai trò (Khách, Học sinh, Giáo 
 | Leaflet 1.9.4 (vendor sẵn) | `assets/vendor/leaflet/` + OpenStreetMap tiles + `assets/data/provinces.geojson` (34 tỉnh/thành sau sáp nhập 2025) |
 | Mock API / LocalStorage | Dữ liệu mẫu `assets/data/seed.js` (`window.GEO_SEED`, version 4) → `localStorage` khóa `geoatlas_db_v1` |
 | Font & icon | Google Fonts **Be Vietnam Pro** (400–900, dùng chung cho cả tiêu đề lẫn nội dung); bộ icon SVG inline tự vẽ (`GeoApp.icon`) |
-| Âm thanh | Web Audio API tạo tiếng sóng biển + hợp âm nền (tùy chọn bật/tắt ở header hoặc trang Cài đặt) |
+| Nền rừng động | Nền rừng núi động toàn trang (SVG + CSS: núi, sương, thông, đom đóm — tự đổi theo theme tối/sáng) và sân khấu rừng SVG động ở hero trang chủ với Robinson đứng giữa rừng thông, lửa trại, chim bay, lá rơi (`js/main.js`, `css/style.css`) |
+| Âm thanh núi rừng | Web Audio API tạo tiếng suối, gió rừng thông, lá xào xạc và chim hót + hợp âm nền (tùy chọn bật/tắt ở nút trên hero trang chủ, header hoặc trang Cài đặt; chạy thử bằng nút “Bật âm thanh núi rừng”) |
 
 Không dùng framework, không cần bước build/bundler. Chỉ cần một web server tĩnh bất kỳ.
 
@@ -95,7 +96,7 @@ project-root/
 - **`GeoApp` (`js/main.js`)** — chạy `GeoApp.start(fn)` ở mọi trang:
   - Đọc `body[data-page]`, `body[data-roles]`, `body[data-buddy]` để dựng header/footer theo vai trò và kiểm soát truy cập: `guest` (đã đăng nhập sẽ bị chuyển về trang vai trò), danh sách vai trò (chưa đăng nhập → `login.html?next=…`; sai vai trò → `403.html?from=…`), bỏ trống = công khai.
   - Tiện ích: `icon`, `esc`, `norm` (bỏ dấu tiếng Việt để tìm kiếm), `initials`, `param`, `debounce`, `fmtDate/fmtDateTime/fmtTime`, `timeAgo`, `deadlineInfo`, `statusPill(status)`, `toast`, `modal`, `confirm`, `session`, `logout`, `setTheme`, `Sound`, `Buddy`.
-  - Header hiển thị số thông báo chưa đọc (chuông + badge), menu tài khoản (Hồ sơ, Cài đặt, Thông báo, không gian làm việc, Đăng xuất), nút bật/tắt âm thanh. Mọi trang đều có bạn đồng hành **Robinson** (`data-buddy`) hiển thị gợi ý ngắn.
+  - Header hiển thị số thông báo chưa đọc (chuông + badge), menu tài khoản (Hồ sơ, Cài đặt, Thông báo, không gian làm việc, Đăng xuất), nút bật/tắt âm thanh núi rừng. Mọi trang đều có bạn đồng hành **Robinson** (`data-buddy`) hiển thị gợi ý ngắn. `GeoApp.start` còn dựng nền rừng động toàn trang (`renderForestBackdrop`) và chạy cả trên trang xác thực không gọi `start` (login/forgot-password).
 - **`GeoDB` (`js/api.js`)** — mock API bất đồng bộ (độ trễ nhỏ 50–240 ms để UI có trạng thái tải):
   - `init, snapshot, list(entity, predicate), get, create, update, remove, removeWhere, getSettings, updateSettings, log(user, action, detail), reset`.
   - 14 entity: `users, regions, places, mapLayers, layerData, lessons, quizQuestions, quizResults, assignments, submissions, progress, notifications, auditLogs, settings`.
@@ -155,7 +156,7 @@ Chi tiết từng màn hình (chức năng, CRUD, trạng thái tải/rỗng/l�
 - **Quản trị**: dashboard thống kê + duyệt giáo viên; quản lý tài khoản (tabs theo vai trò/trạng thái, tìm kiếm không dấu, lọc, thêm/sửa/khóa/mở khóa/xóa cascade, bảo vệ admin cuối cùng và không tự khóa/tự xóa); cấu hình khóa học, bật/tắt đăng ký, ẩn/hiện vùng đất, bật/tắt lớp chồng — có hiệu lực ngay ở phía học sinh.
 - **Giáo viên**: quản lý vùng & địa danh (xóa vĩnh viễn có xác nhận; vùng còn bài học/bài tập/câu quiz bị chặn xóa và được gợi ý lưu trữ; vùng/địa danh có trạng thái ẩn – lưu trữ – xuất bản), thiết kế bản đồ & lớp chồng (bảng màu, nhãn bậc, mức dữ liệu từng vùng, thêm/xóa lớp tùy chỉnh), soạn & đăng bài học (nháp / đã đăng / lưu trữ, gắn lớp chồng, địa danh), giao & chấm bài (lọc, tìm kiếm, thống kê bài nộp, điểm trung bình, gửi thông báo cho học sinh khi giao bài/chấm/trả bài).
 - **Thông báo**: trung tâm thông báo (tất cả / chưa đọc, lọc theo loại), đánh dấu đã đọc từng cái hoặc tất cả, badge chuông trên header; thông báo chung (`userId: '*'`) và cá nhân.
-- **Cá nhân hóa**: giao diện tối/sáng, âm thanh môi trường, màu đại diện, tùy chọn nhắc nhở, bạn đồng hành Robinson.
+- **Cá nhân hóa**: giao diện tối/sáng, âm thanh núi rừng (suối – gió rừng – chim hót), màu đại diện, tùy chọn nhắc nhở, bạn đồng hành Robinson, nền rừng động & sân khấu Robinson ở hero.
 - **Trạng thái UI đầy đủ**: skeleton/loading, rỗng (empty state), lỗi (error state + toast), vô hiệu hóa nút khi không hợp lệ, trạng thái chờ duyệt / bị khóa / hết hạn.
 - **Tiếp cận**: skip-link, `aria-label`, `aria-current`, `aria-live` cho toast/danh sách, focus-visible, biểu mẫu có `label` liên kết, thông báo lỗi cạnh trường nhập.
 

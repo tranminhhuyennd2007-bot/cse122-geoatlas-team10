@@ -41,7 +41,7 @@ AI sinh **toàn bộ mã nguồn và tài liệu** của bản hiện tại dư�
 | Nhóm | Nội dung |
 |---|---|
 | Giao diện | 23 tệp HTML; `css/style.css` (hệ thống thiết kế, theme tối/sáng); `css/responsive.css` |
-| Khung ứng dụng | `js/main.js` (`GeoApp`: header/footer theo vai trò, `data-roles`, toast, modal, confirm, session, theme, âm thanh Web Audio, bạn đồng hành Robinson) |
+| Khung ứng dụng | `js/main.js` (`GeoApp`: header/footer theo vai trò, `data-roles`, toast, modal, confirm, session, theme, nền rừng động `renderForestBackdrop`, âm thanh núi rừng Web Audio, bạn đồng hành Robinson) |
 | Mock API | `js/api.js` (`GeoDB` async trên `localStorage['geoatlas_db_v1']`) |
 | Dữ liệu mẫu | `assets/data/seed.js` (14 entity), `assets/data/provinces.geojson` (34 tỉnh/thành → 9 vùng), `db.json` |
 | Module từng trang | 21 tệp trong `js/modules/`: `home`, `visitor-preview`, `auth`, `student-dashboard`, `student-map`, `student-layers`, `student-quiz`, `student-submission`, `teacher-dashboard`, `teacher-region-manage`, `teacher-map-build`, `teacher-lesson-build`, `teacher-assignment`, `admin-dashboard`, `admin-user-management`, `admin-config`, `profile`, `settings`, `notifications`, `errors`, `map-core` |
@@ -117,7 +117,8 @@ AI sinh **toàn bộ mã nguồn và tài liệu** của bản hiện tại dư�
 | Quiz | Chấm điểm, giải thích, lưu kết quả, lịch sử, gợi ý tiến độ | Bộ câu hỏi tĩnh do seed/nhóm soạn |
 | Giao & chấm bài | Tạo bài, nộp bài, chấm điểm, nhận xét, trả bài, thông báo | Không đính kèm tệp thật (bài nộp là nội dung văn bản); giáo viên tự chấm, không chấm tự động |
 | Thông báo | Tạo, đọc, đánh dấu đã đọc, lọc, badge | Không có push/email; người nhận thấy thông báo khi tải trang |
-| Âm thanh | Web Audio API phát tiếng sóng biển + hợp âm trong trình duyệt | Chưa có tệp âm thanh thu sẵn |
+| Âm thanh núi rừng | Web Audio API phát tiếng suối, gió rừng thông, lá xào xạc, chim hót ngẫu nhiên + hợp âm nền trong trình duyệt | Chưa có tệp âm thanh thu sẵn; tiếng chim là dao động tổng hợp nên nghe cách điệu |
+| Nền rừng động & sân khấu Robinson | SVG + CSS thuần (núi, sương, thông, đom đóm, Robinson, lửa trại, chim, lá rơi) chạy bằng keyframes, tự đổi theme, tôn trọng `prefers-reduced-motion` | Hình vẽ cách điệu theo bộ nhận diện GeoAtlas, không phải ảnh/video thật; chưa có chuyển động cuộn nâng cao |
 | Bạn đồng hành Robinson | Hiển thị gợi ý theo ngữ cảnh trang | Thông điệp viết sẵn, không dùng AI/LLM |
 | AI nâng cao (AI-1..AI-3 của đề) | — | **Chưa triển khai** |
 

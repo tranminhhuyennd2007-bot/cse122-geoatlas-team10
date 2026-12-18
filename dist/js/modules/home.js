@@ -37,6 +37,6 @@
       if (btn) btn.addEventListener('click', () => location.reload());
     }
 
-    if (!user) setTimeout(function () { GeoApp.Buddy.say('Chào em! Anh là Robinson. Chọn một vùng đất bất kỳ để bắt đầu hành trình nhé.'); }, 1200);
+    if (!user) setTimeout(function () { GeoApp.Buddy.say('Chào em! Anh là Robinson. Em có thể bật âm thanh núi rừng ở khung cảnh bên cạnh để nghe tiếng suối và chim hót, rồi chọn một vùng đất để bắt đầu hành trình nhé.'); }, 1200);
   });
 })();

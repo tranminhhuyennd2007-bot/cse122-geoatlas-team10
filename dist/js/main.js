@@ -2,7 +2,7 @@
    GeoAtlas – Khung ứng dụng dùng chung (GeoApp)
    - Header/nav theo vai trò, footer, phiên đăng nhập, phân quyền
    - Toast, modal, hộp thoại xác nhận, tiện ích định dạng
-   - Âm thanh môi trường (Web Audio, tùy chọn) và bạn đồng hành Robinson
+   - Âm thanh núi rừng (Web Audio, tùy chọn), nền rừng động và bạn đồng hành Robinson
    ============================================================ */
 (function () {
   const SESSION_KEY = 'geoatlas_session';
@@ -218,46 +218,180 @@
     });
   }
 
-  /* --------------------------- SOUND (Web Audio) --------------------------- */
+  /* --------------------------- SOUND (Web Audio: âm thanh núi rừng) --------------------------- */
   const Sound = (() => {
-    let ctx = null, master = null, on = localStorage.getItem(SOUND_KEY) === 'on';
+    let ctx = null, master = null, on = localStorage.getItem(SOUND_KEY) === 'on', birdTimer = null;
+
+    function noiseBuffer(seconds) {
+      const len = Math.floor(ctx.sampleRate * seconds), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + w * 0.099046; b1 = 0.963 * b1 + w * 0.2965164; b2 = 0.57 * b2 + w * 1.0526913;
+        d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.16;
+      }
+      return buf;
+    }
+
+    function birdNote(when, f0, f1, dur, pan, vol) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f0, when);
+      o.frequency.exponentialRampToValueAtTime(Math.max(40, f1), when + dur * 0.82);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(vol, when + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      let out = g;
+      if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); out = p; }
+      o.connect(g); out.connect(master); o.start(when); o.stop(when + dur + 0.06);
+    }
+
+    function scheduleBirds(delay) {
+      if (birdTimer) clearTimeout(birdTimer);
+      if (!on || !ctx) return;
+      const patterns = [
+        [[2500, 3300, 0.13], [2900, 3700, 0.1]],
+        [[1950, 2700, 0.15], [2550, 2150, 0.12], [3100, 3700, 0.1]],
+        [[3500, 2900, 0.11], [2950, 3520, 0.13]],
+        [[2200, 2800, 0.2]]
+      ];
+      function next() {
+        if (!on || !ctx) return;
+        if (!document.hidden && ctx.state === 'running') {
+          const pat = patterns[Math.floor(Math.random() * patterns.length)];
+          const pan = Math.random() * 1.3 - 0.65;
+          let t = ctx.currentTime + 0.05;
+          pat.forEach((n) => { birdNote(t, n[0], n[1], n[2], pan, 0.03 + Math.random() * 0.025); t += n[2] + 0.07 + Math.random() * 0.1; });
+        }
+        birdTimer = setTimeout(next, 2400 + Math.random() * 4600);
+      }
+      birdTimer = setTimeout(next, delay === undefined ? 1200 : delay);
+    }
+
     function build() {
       if (ctx) return true;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       ctx = new AC();
       master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-      const len = Math.floor(ctx.sampleRate * 3), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-      let last = 0;
-      for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
-      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
-      const ng = ctx.createGain(); ng.gain.value = 0.5;
-      const lfo = ctx.createOscillator(); lfo.frequency.value = 0.12;
-      const lg = ctx.createGain(); lg.gain.value = 0.22; lfo.connect(lg); lg.connect(ng.gain); lfo.start();
-      src.connect(lp); lp.connect(ng); ng.connect(master); src.start();
-      [[110, 0.045], [164.81, 0.03], [220, 0.018]].forEach(([f, v]) => {
+      const buf = noiseBuffer(4);
+
+      // Gió lùa qua rừng thông: nhiễu lọc dải, âm lượng và cao độ trôi chậm theo LFO
+      const windSrc = ctx.createBufferSource(); windSrc.buffer = buf; windSrc.loop = true;
+      const windBP = ctx.createBiquadFilter(); windBP.type = 'bandpass'; windBP.frequency.value = 460; windBP.Q.value = 0.65;
+      const windGain = ctx.createGain(); windGain.gain.value = 0.42;
+      const windLfo = ctx.createOscillator(); windLfo.frequency.value = 0.08;
+      const windLfoG = ctx.createGain(); windLfoG.gain.value = 0.2; windLfo.connect(windLfoG); windLfoG.connect(windGain.gain);
+      const windSweep = ctx.createOscillator(); windSweep.frequency.value = 0.043;
+      const windSweepG = ctx.createGain(); windSweepG.gain.value = 130; windSweep.connect(windSweepG); windSweepG.connect(windBP.frequency);
+      windSrc.connect(windBP); windBP.connect(windGain); windGain.connect(master);
+      windSrc.start(); windLfo.start(); windSweep.start();
+
+      // Ngọn lá xào xạc
+      const leafSrc = ctx.createBufferSource(); leafSrc.buffer = buf; leafSrc.loop = true;
+      const leafBP = ctx.createBiquadFilter(); leafBP.type = 'bandpass'; leafBP.frequency.value = 2500; leafBP.Q.value = 0.55;
+      const leafGain = ctx.createGain(); leafGain.gain.value = 0.05;
+      const leafLfo = ctx.createOscillator(); leafLfo.frequency.value = 0.13;
+      const leafLfoG = ctx.createGain(); leafLfoG.gain.value = 0.036; leafLfo.connect(leafLfoG); leafLfoG.connect(leafGain.gain);
+      leafSrc.connect(leafBP); leafBP.connect(leafGain); leafGain.connect(master);
+      leafSrc.start(); leafLfo.start();
+
+      // Suối núi róc rách
+      const brookSrc = ctx.createBufferSource(); brookSrc.buffer = buf; brookSrc.loop = true; brookSrc.playbackRate.value = 1.35;
+      const brookBP = ctx.createBiquadFilter(); brookBP.type = 'bandpass'; brookBP.frequency.value = 1350; brookBP.Q.value = 1.2;
+      const brookGain = ctx.createGain(); brookGain.gain.value = 0.1;
+      const brookLfo = ctx.createOscillator(); brookLfo.frequency.value = 0.85;
+      const brookLfoG = ctx.createGain(); brookLfoG.gain.value = 0.045; brookLfo.connect(brookLfoG); brookLfoG.connect(brookGain.gain);
+      brookSrc.connect(brookBP); brookBP.connect(brookGain); brookGain.connect(master);
+      brookSrc.start(); brookLfo.start();
+
+      // Hợp âm trầm ấm làm nền nhẹ
+      [[110, 0.032], [164.81, 0.02], [220, 0.011]].forEach(([f, v]) => {
         const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
         const g = ctx.createGain(); g.gain.value = v; o.connect(g); g.connect(master); o.start();
       });
       return true;
     }
+
+    function play() {
+      if (!build()) return;
+      if (ctx.state === 'suspended') ctx.resume();
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(0.18, ctx.currentTime, 0.5);
+      scheduleBirds(900);
+    }
+
     function refresh() {
       document.querySelectorAll('[data-sound-toggle]').forEach((b) => {
-        b.innerHTML = '<span class="sr-only">' + (on ? 'Tắt âm thanh' : 'Bật âm thanh') + '</span>' + icon(on ? 'volume' : 'volumeX');
+        if (b.classList.contains('forest-sound')) {
+          b.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>' + (on ? 'Đang phát âm thanh núi rừng' : 'Bật âm thanh núi rừng') + '</span>';
+        } else {
+          b.innerHTML = '<span class="sr-only">' + (on ? 'Tắt âm thanh núi rừng' : 'Bật âm thanh núi rừng') + '</span>' + icon(on ? 'volume' : 'volumeX');
+        }
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.title = on ? 'Tắt âm thanh môi trường' : 'Bật âm thanh môi trường';
+        b.title = on ? 'Tắt âm thanh núi rừng' : 'Bật âm thanh núi rừng';
       });
+      document.body.classList.toggle('sound-on', on);
     }
+
     function set(v) {
       on = !!v; localStorage.setItem(SOUND_KEY, on ? 'on' : 'off');
-      if (on) { if (build()) { if (ctx.state === 'suspended') ctx.resume(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0.16, ctx.currentTime, 0.4); } }
-      else if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, 0.25); }
+      if (on) play();
+      else {
+        if (birdTimer) { clearTimeout(birdTimer); birdTimer = null; }
+        if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, 0.25); }
+      }
       refresh();
     }
-    function toggle() { set(!on); toast(on ? 'Đã bật âm thanh môi trường' : 'Đã tắt âm thanh', on ? 'Sóng biển nhẹ nhàng đồng hành cùng em.' : '', 'info'); }
+
+    function toggle() {
+      set(!on);
+      toast(on ? 'Đã bật âm thanh núi rừng' : 'Đã tắt âm thanh núi rừng', on ? 'Tiếng suối, gió rừng và chim hót đồng hành cùng em.' : '', 'info');
+    }
+
+    // Nếu người dùng đã bật âm thanh trước đó, tự khởi động ở thao tác chạm/phím đầu tiên (đúng chính sách autoplay)
+    if (on) {
+      const kick = () => {
+        document.removeEventListener('pointerdown', kick); document.removeEventListener('keydown', kick);
+        if (on && !ctx) play();
+      };
+      document.addEventListener('pointerdown', kick);
+      document.addEventListener('keydown', kick);
+    }
+
     return { get on() { return on; }, set, toggle, refresh };
   })();
+
+  /* --------------------------- NỀN RỪNG ĐỘNG (toàn trang) --------------------------- */
+  const FX_BACK_PINES = [[18, 300, .82, '#1d4c47'], [104, 300, .64, '#18433f'], [196, 300, .9, '#1d4c47'], [300, 300, .56, '#173f3b'], [420, 300, .7, '#1c4944'], [545, 300, .5, '#163d39'], [650, 300, .72, '#1c4944'], [765, 300, .54, '#163d39'], [880, 300, .82, '#1d4c47'], [996, 300, .6, '#18433f'], [1110, 300, .88, '#1d4c47'], [1225, 300, .62, '#18433f'], [1330, 300, .8, '#1c4944'], [1420, 300, .66, '#173f3b']];
+  const FX_FRONT_PINES = [[-12, 300, 1.0, '#0d2725'], [92, 300, .72, '#0a201e'], [178, 300, .58, '#0d2725'], [286, 300, .46, '#0a201e'], [398, 300, .4, '#0d2725'], [520, 300, .52, '#0a201e'], [645, 300, .44, '#0d2725'], [760, 300, .56, '#0a201e'], [878, 300, .66, '#0d2725'], [992, 300, .48, '#0a201e'], [1104, 300, .74, '#0d2725'], [1220, 300, .58, '#0a201e'], [1330, 300, .9, '#0d2725'], [1452, 300, .8, '#0a201e']];
+  const FX_FLIES = [[8, 62, 14, -18, 7, -1.2], [18, 48, -12, -22, 8, -3.4], [27, 72, 10, -14, 6, -2.2], [38, 56, -16, -20, 9, -4.1], [49, 66, 12, -16, 7, -.8], [58, 44, -10, -24, 8, -5.2], [66, 70, 14, -12, 6, -2.9], [76, 54, -12, -20, 9, -1.6], [84, 64, 10, -16, 7, -3.8], [92, 46, -14, -22, 8, -.5], [12, 40, 8, -18, 9, -4.6], [70, 36, -8, -20, 7, -2.4]];
+
+  function pineBandSvg(defId, items) {
+    return '<svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
+      '<defs><g id="' + defId + '"><rect x="-4" y="-28" width="8" height="28" fill="#0a1c1a"/>' +
+      '<path d="M0 -156 L35 -86 L21 -86 L47 -28 L-47 -28 L-21 -86 L-35 -86 Z" fill="currentColor"/></g></defs>' +
+      items.map((it) => '<use href="#' + defId + '" style="color:' + it[3] + '" transform="translate(' + it[0] + ' 300) scale(' + it[2] + ')"/>').join('') +
+      '</svg>';
+  }
+
+  function renderForestBackdrop() {
+    if (document.querySelector('.fx-forest')) return;
+    const el = document.createElement('div');
+    el.className = 'fx-forest';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML =
+      '<div class="fx-glow"></div>' +
+      '<div class="fx-ridge fx-ridge-far"><svg viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L90 236 L190 282 L320 178 L450 264 L580 206 L700 276 L840 188 L980 262 L1120 200 L1270 268 L1360 236 L1440 272 L1440 420 L0 420 Z" fill="#2f6a63"/></svg></div>' +
+      '<div class="fx-mist fx-mist-1"></div>' +
+      '<div class="fx-ridge fx-ridge-mid"><svg viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path d="M0 360 L120 292 L240 332 L380 246 L520 322 L660 270 L800 340 L940 262 L1080 330 L1220 270 L1360 322 L1440 292 L1440 420 L0 420 Z" fill="#1f4d4b"/></svg></div>' +
+      '<div class="fx-mist fx-mist-2"></div>' +
+      '<div class="fx-pines fx-pines-back">' + pineBandSvg('fxPineB', FX_BACK_PINES) + '</div>' +
+      '<div class="fx-pines fx-pines-front">' + pineBandSvg('fxPineF', FX_FRONT_PINES) + '</div>' +
+      '<div class="fx-flies">' + FX_FLIES.map((f) => '<span style="--x:' + f[0] + '%;--y:' + f[1] + '%;--dx:' + f[2] + 'px;--dy:' + f[3] + 'px;--t:' + f[4] + 's;--d:' + f[5] + 's"></span>').join('') + '</div>' +
+      '<div class="fx-veil"></div>';
+    document.body.insertBefore(el, document.body.firstChild);
+  }
 
   /* --------------------------- HEADER / FOOTER --------------------------- */
   const NAV = {
@@ -289,7 +423,7 @@
         const ns = await GeoDB.list('notifications', (n) => (n.userId === '*' || n.userId === user.id) && !(n.readBy || []).includes(user.id));
         unread = ns.length;
       } catch (e) { unread = 0; }
-      acct = '<button class="icon-btn" data-sound-toggle aria-label="Âm thanh môi trường"></button>' +
+      acct = '<button class="icon-btn" data-sound-toggle aria-label="Âm thanh núi rừng"></button>' +
         '<a class="icon-btn" href="notifications.html" aria-label="Thông báo' + (unread ? ' (' + unread + ' chưa đọc)' : '') + '" title="Thông báo">' + icon('bell') + (unread ? '<span class="dot-badge">' + (unread > 9 ? '9+' : unread) + '</span>' : '') + '</a>' +
         '<details class="acct-menu"><summary aria-label="Tài khoản">' +
         '<span class="avatar" style="background:' + esc(user.color || '#e9c77a') + '">' + esc(initials(user.name)) + '</span>' +
@@ -313,6 +447,7 @@
     document.body.insertBefore(header, document.body.firstChild);
     Sound.refresh();
     header.querySelectorAll('[data-sound-toggle]').forEach((b) => b.addEventListener('click', () => Sound.toggle()));
+    document.querySelectorAll('.forest-sound').forEach((b) => b.addEventListener('click', () => Sound.toggle()));
     const lo = header.querySelector('[data-logout]');
     if (lo) lo.addEventListener('click', async () => { const yes = await confirm({ title: 'Đăng xuất?', message: 'Em có chắc muốn đăng xuất khỏi GeoAtlas không?', okText: 'Đăng xuất', danger: true }); if (yes) logout(); });
     const menu = header.querySelector('.acct-menu');
@@ -376,6 +511,7 @@
 
   async function start(fn) {
     applyTheme();
+    renderForestBackdrop();
     try { await GeoDB.init(); } catch (e) { console.error(e); }
     const user = await resolveUser();
     const page = document.body.dataset.page || '';
@@ -409,4 +545,8 @@
     session: { get: getSession, set: setSession, clear: clearSession },
     logout, applyTheme, setTheme, Sound, Buddy, start
   };
+
+  // Trang xác thực (login/forgot-password) không gọi GeoApp.start vẫn có nền rừng và giao diện đã lưu
+  applyTheme();
+  renderForestBackdrop();
 })();

@@ -43,7 +43,7 @@
   function syncSoundUI() {
     const on = !!GeoApp.Sound.on;
     $('st-sound').checked = on;
-    $('st-sound-state').textContent = on ? 'Đang bật — sóng biển nhẹ nhàng đồng hành cùng em.' : 'Đang tắt';
+    $('st-sound-state').textContent = on ? 'Đang bật — tiếng suối, gió rừng và chim hót đồng hành cùng em.' : 'Đang tắt';
   }
 
   function syncPrefsUI(p) {
@@ -66,13 +66,13 @@
       });
     });
 
-    // Âm thanh môi trường
+    // Âm thanh núi rừng
     syncSoundUI();
     $('st-sound').addEventListener('change', () => {
       const on = $('st-sound').checked;
       GeoApp.Sound.set(on);
       syncSoundUI();
-      GeoApp.toast(on ? 'Đã bật âm thanh môi trường' : 'Đã tắt âm thanh môi trường', on ? 'Sóng biển nhẹ nhàng đồng hành cùng em.' : '', 'info');
+      GeoApp.toast(on ? 'Đã bật âm thanh núi rừng' : 'Đã tắt âm thanh núi rừng', on ? 'Tiếng suối, gió rừng và chim hót đồng hành cùng em.' : '', 'info');
     });
     document.querySelectorAll('[data-sound-toggle]').forEach((b) => b.addEventListener('click', () => setTimeout(syncSoundUI, 60)));
 
@@ -111,7 +111,7 @@
     });
 
     setTimeout(() => {
-      GeoApp.Buddy.say('Em có thể đổi nền tối/sáng, bật tiếng sóng biển và chọn loại nhắc nhở muốn theo dõi. Mọi thay đổi được lưu ngay khi em chọn.');
+      GeoApp.Buddy.say('Em có thể đổi nền tối/sáng, bật âm thanh núi rừng và chọn loại nhắc nhở muốn theo dõi. Mọi thay đổi được lưu ngay khi em chọn.');
     }, 900);
   });
 })();

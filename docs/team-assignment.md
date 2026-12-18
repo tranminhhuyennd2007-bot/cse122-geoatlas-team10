@@ -48,7 +48,7 @@
 
 ### Trạng thái từng thẻ (mẫu mô tả để dán vào Trello)
 
-- **TASK-01 — Khung UI & design token**: chốt bảng màu (xanh rêu `#163836`, vàng cát `#e9c77a`, đỏ san hô `#d9735a`, kem `#f4efe1`, các màu nhấn ok/info/warn/err/purple), font Be Vietnam Pro, thang bo góc/đổ bóng, chuyển động nhẹ; dựng `GeoApp.start` với header/footer theo vai trò và kiểm tra `data-roles`.
+- **TASK-01 — Khung UI & design token**: chốt bảng màu (xanh rêu `#163836`, vàng cát `#e9c77a`, đỏ san hô `#d9735a`, kem `#f4efe1`, các màu nhấn ok/info/warn/err/purple), font Be Vietnam Pro, thang bo góc/đổ bóng, chuyển động nhẹ; dựng `GeoApp.start` với header/footer theo vai trò và kiểm tra `data-roles`; nền rừng động toàn trang + sân khấu rừng SVG động ở hero (Robinson giữa rừng thông) + âm thanh núi rừng Web Audio (suối, gió rừng, chim hót).
 - **TASK-02 — Mock API**: `GeoDB` async trên `localStorage['geoatlas_db_v1']`; seed version 4; đủ `list/get/create/update/remove/removeWhere/getSettings/updateSettings/log/reset`; sinh `db.json`.
 - **TASK-03 — Khách**: trang chủ đọc `settings`/`regions`; đăng ký có kiểm tra trùng email, độ mạnh mật khẩu, trạng thái tạm đóng; OTP mô phỏng; 403 hiển thị trang bị chặn & nút đăng xuất/đổi tài khoản.
 - **TASK-04 — Học sinh**: bản đồ Leaflet 34 tỉnh/thành → 9 vùng; chế độ tô theo lớp chồng đang bật; mở khóa vùng bằng công cụ Robinson, khám phá địa danh nhận vật phẩm; quiz có giải thích từng câu; nộp bài và nộp lại.
