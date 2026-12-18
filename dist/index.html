@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GeoAtlas – Cùng Robinson và Friday khám phá địa lý Việt Nam qua bản đồ tương tác, lớp chồng kiến thức, bài học và quiz có giải thích.">
+  <title>GeoAtlas – Robinson và bài học địa lý Việt Nam</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="index" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <span class="kicker">CSE122 · Địa lý Việt Nam lớp 12</span>
+          <h1>Cùng <em>Robinson &amp; Friday</em> khám phá địa lý Việt Nam</h1>
+          <p class="lead">Sau nhiều năm sống trên đảo hoang, thầy giáo Robinson dạy Friday về đất nước Việt Nam: từ đỉnh Fansipan mây phủ đến quần đảo Trường Sa giữa Biển Đông. Mỗi vùng đất là một chặng phiêu lưu — em chỉ cần mang theo bản đồ, trí tò mò và tinh thần khám phá.</p>
+          <div class="cta">
+            <a class="btn big" href="register.html" id="cta-register">Bắt đầu hành trình</a>
+            <a class="btn big ghost" href="visitor-preview.html" id="cta-preview">Xem bản đồ mẫu</a>
+          </div>
+          <div class="mini-facts">
+            <div><b>09</b><span>vùng đất &amp; biển đảo</span></div>
+            <div><b>16</b><span>địa danh khám phá</span></div>
+            <div><b>36</b><span>câu hỏi quiz có giải thích</span></div>
+            <div><b>10</b><span>bài học gắn bản đồ</span></div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/images/hero.jpg" alt="Robinson cầm kính viễn vọng và Friday chỉ tay về tấm bản đồ hình chữ S lơ lửng trên vùng biển xanh." width="1200" height="800">
+          <span class="compass">Hành trình 9 vùng đất</span>
+          <div class="stamp">
+            <span class="avatar" style="background:var(--red);color:#fff">RF</span>
+            <div><b>Robinson &amp; Friday</b><span>“Mỗi vùng đất, một bài học.”</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIBBON -->
+    <section class="shell">
+      <div class="ribbon">
+        <div><span class="ic" data-ic="map"></span><div><b>Bản đồ tương tác</b><span>Chạm từng vùng, từng địa danh</span></div></div>
+        <div><span class="ic" data-ic="layers"></span><div><b>Lớp chồng kiến thức</b><span>Địa hình · khí hậu · dân cư · kinh tế</span></div></div>
+        <div><span class="ic" data-ic="quiz"></span><div><b>Quiz có giải thích</b><span>Hiểu ngay vì sao đúng, vì sao sai</span></div></div>
+        <div><span class="ic" data-ic="book"></span><div><b>Bài học gắn bản đồ</b><span>Lý thuyết nằm ngay trên vùng đất</span></div></div>
+      </div>
+    </section>
+
+    <!-- 9 VÙNG ĐẤT -->
+    <section class="section shell" id="hanh-trinh">
+      <div class="sec-title">
+        <div>
+          <span class="kicker">Hành trình</span>
+          <h2>9 vùng đất của Robinson &amp; Friday</h2>
+          <p>Từ miền núi phía Bắc đến quần đảo Trường Sa — mỗi vùng có một công cụ riêng, một câu chuyện riêng và một bài học riêng.</p>
+        </div>
+        <a class="btn ghost sm" href="visitor-preview.html">Xem trên bản đồ</a>
+      </div>
+      <div id="zone-grid" class="zone-grid" aria-live="polite">
+        <div class="loading" style="grid-column:1/-1"><span class="spinner"></span><span>Đang mở bản đồ hành trình…</span></div>
+      </div>
+    </section>
+
+    <!-- CÁCH HỌC -->
+    <section class="section shell" id="cach-hoc">
+      <div class="sec-title">
+        <div>
+          <span class="kicker">Cách học</span>
+          <h2>Bốn bước trên mỗi chặng đường</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Chọn vùng đất</h4><p>Mở bản đồ, chạm vào một vùng hoặc tìm nhanh theo tên tỉnh, địa danh.</p></div>
+        <div class="step"><h4>Bật lớp chồng</h4><p>So sánh địa hình, khí hậu, dân cư, kinh tế để thấy mối liên hệ giữa chúng.</p></div>
+        <div class="step"><h4>Đọc bài học &amp; câu chuyện</h4><p>Robinson kể lại hành trình, còn bài học lý thuyết nằm ngay bên dưới.</p></div>
+        <div class="step"><h4>Làm quiz &amp; nộp bài</h4><p>Kiểm tra mức hiểu bằng quiz có giải thích, rồi gửi bài tập cho giáo viên chấm.</p></div>
+      </div>
+    </section>
+
+    <!-- VAI TRÒ -->
+    <section class="section shell" id="vai-tro">
+      <div class="sec-title">
+        <div>
+          <span class="kicker">Ba vai trò</span>
+          <h2>Một nền tảng, ba không gian làm việc</h2>
+          <p>Học sinh học tập, giáo viên biên soạn nội dung và chấm bài, quản trị viên vận hành hệ thống.</p>
+        </div>
+      </div>
+      <div class="role-grid">
+        <div class="role-card">
+          <span class="ic" data-ic="compass"></span>
+          <h3>Học sinh</h3>
+          <ul>
+            <li>Khám phá bản đồ 9 vùng đất, mở khóa công cụ và địa danh</li>
+            <li>Bật/tắt 4 lớp chồng kiến thức, nhận gợi ý từ trợ lý AI</li>
+            <li>Làm quiz theo vùng, xem kết quả và giải thích chi tiết</li>
+            <li>Nộp bài tập, theo dõi điểm và nhận xét của giáo viên</li>
+          </ul>
+          <a class="btn sm" href="login.html">Vào với tư cách học sinh</a>
+        </div>
+        <div class="role-card">
+          <span class="ic" data-ic="users"></span>
+          <h3>Giáo viên</h3>
+          <ul>
+            <li>Quản lý vùng, địa danh và câu chuyện của Robinson</li>
+            <li>Xây dựng bản đồ, lớp chồng và chỉnh dữ liệu từng vùng</li>
+            <li>Soạn bài học gắn với vùng đất, lớp chồng và địa danh</li>
+            <li>Giao bài tập, chấm điểm, nhận xét và trả lại bài</li>
+          </ul>
+          <a class="btn sm" href="login.html">Vào với tư cách giáo viên</a>
+        </div>
+        <div class="role-card">
+          <span class="ic" data-ic="shield"></span>
+          <h3>Quản trị viên</h3>
+          <ul>
+            <li>Quản lý tài khoản: thêm, sửa, khóa/mở, xóa, duyệt giảng viên</li>
+            <li>Cấu hình khóa học, năm học và chính sách đăng ký</li>
+            <li>Bật/tắt hiển thị vùng và quản lý loại lớp chồng</li>
+            <li>Theo dõi nhật ký hoạt động toàn hệ thống</li>
+          </ul>
+          <a class="btn sm" href="login.html">Vào với tư cách quản trị viên</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section shell">
+      <div class="cta-band">
+        <div>
+          <span class="kicker">Sẵn sàng lên đường?</span>
+          <h2>Tạo tài khoản học sinh và bắt đầu chặng đầu tiên</h2>
+          <p>Chỉ mất chưa đầy một phút. Em có thể chọn đăng ký học sinh, hoặc dùng tài khoản giáo viên / quản trị viên để trải nghiệm đủ ba vai trò.</p>
+        </div>
+        <div class="flex flex-wrap">
+          <a class="btn big" href="register.html">Đăng ký ngay</a>
+          <a class="btn big ghost" href="login.html" style="color:#ece3cb">Đã có tài khoản</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/home.js"></script>
+</body>
+</html>

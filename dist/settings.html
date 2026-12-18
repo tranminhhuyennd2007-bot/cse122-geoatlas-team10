@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cài đặt GeoAtlas – chuyển giao diện nền tối/sáng, bật tắt âm thanh môi trường, tùy chọn thông báo và đặt lại dữ liệu demo.">
+  <title>Cài đặt · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="settings" data-roles="student,teacher,admin" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell">
+      <div class="pagehead">
+        <div class="flex-between">
+          <div>
+            <span class="kicker">Tài khoản · Cài đặt</span>
+            <h1>Cài đặt</h1>
+            <p>Tùy chỉnh giao diện, âm thanh môi trường và cách GeoAtlas nhắc nhở em trong quá trình học.</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn ghost" href="profile.html">Hồ sơ cá nhân</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top:10px" aria-label="Cài đặt">
+        <div class="split">
+          <div>
+            <section class="card mb24" aria-labelledby="st-theme-h">
+              <div class="flex-between mb12">
+                <div>
+                  <h2 id="st-theme-h" style="margin:0;font-size:24px">Giao diện</h2>
+                  <p class="small muted" style="margin:3px 0 0">Chọn tông nền cho toàn bộ trang. Thay đổi được lưu trên trình duyệt này.</p>
+                </div>
+                <span class="pill sand">Hiển thị</span>
+              </div>
+              <div class="theme-opts" id="st-theme" role="group" aria-label="Chọn giao diện">
+                <button type="button" class="theme-opt" data-theme="dark" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#163836 0%,#0f2422 55%,#e9c77a 55%,#d9735a 100%)" aria-hidden="true"></span><span id="st-theme-dark-label">Nền tối</span></button>
+                <button type="button" class="theme-opt" data-theme="light" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#f4efe1 0%,#e7dfc9 55%,#e9c77a 55%,#163836 100%)" aria-hidden="true"></span><span id="st-theme-light-label">Nền sáng</span></button>
+              </div>
+              <p class="small muted mt12" style="margin-bottom:0">Nền tối là giao diện mặc định theo tinh thần “đảo hoang Robinson &amp; Friday”; nền sáng phù hợp khi học ở nơi nhiều ánh sáng.</p>
+            </section>
+
+            <section class="card mb24" aria-labelledby="st-sound-h">
+              <div class="flex-between mb12">
+                <div>
+                  <h2 id="st-sound-h" style="margin:0;font-size:24px">Âm thanh môi trường</h2>
+                  <p class="small muted" style="margin:3px 0 0">Tiếng sóng biển và hợp âm nền nhẹ được tạo bằng Web Audio, không cần tệp âm thanh.</p>
+                </div>
+                <span class="pill info">Trải nghiệm</span>
+              </div>
+              <div class="set-row">
+                <div>
+                  <b>Sóng biển &amp; nhạc nền nhẹ</b>
+                  <span id="st-sound-state">Đang tắt</span>
+                </div>
+                <label class="switch" title="Bật/tắt âm thanh môi trường">
+                  <input type="checkbox" id="st-sound" aria-label="Bật âm thanh môi trường">
+                  <span class="sl"></span>
+                </label>
+              </div>
+              <p class="small muted mt12" style="margin-bottom:0">Trình duyệt chỉ phát âm thanh sau khi em chủ động bật. Em cũng có thể bật/tắt nhanh bằng nút loa trên thanh điều hướng.</p>
+            </section>
+
+            <section class="card" aria-labelledby="st-notes-h">
+              <div class="flex-between mb12">
+                <div>
+                  <h2 id="st-notes-h" style="margin:0;font-size:24px">Nhắc nhở trong ứng dụng</h2>
+                  <p class="small muted" style="margin:3px 0 0">Chọn những loại nhắc nhở em muốn ưu tiên theo dõi trên trang cá nhân.</p>
+                </div>
+                <span class="pill purple">Mô phỏng</span>
+              </div>
+              <div class="set-row">
+                <div><b>Bài tập mới &amp; hạn nộp</b><span>Nhắc khi giáo viên giao bài hoặc sắp đến hạn nộp bài.</span></div>
+                <label class="switch"><input type="checkbox" id="pref-assignments" aria-label="Nhắc bài tập mới và hạn nộp"><span class="sl"></span></label>
+              </div>
+              <div class="set-row">
+                <div><b>Kết quả chấm bài</b><span>Thông báo khi bài được chấm điểm hoặc bị trả lại để làm lại.</span></div>
+                <label class="switch"><input type="checkbox" id="pref-grading" aria-label="Nhắc kết quả chấm bài"><span class="sl"></span></label>
+              </div>
+              <div class="set-row">
+                <div><b>Gợi ý luyện quiz</b><span>Nhắc ôn tập theo vùng đất chưa đạt điểm cao.</span></div>
+                <label class="switch"><input type="checkbox" id="pref-quiz" aria-label="Nhắc gợi ý luyện quiz"><span class="sl"></span></label>
+              </div>
+              <div class="set-row">
+                <div><b>Thông báo chung từ hệ thống</b><span>Tin tức khóa học, cập nhật từ giáo viên và quản trị viên.</span></div>
+                <label class="switch"><input type="checkbox" id="pref-system" aria-label="Nhắc thông báo chung"><span class="sl"></span></label>
+              </div>
+              <p class="small muted mt12" style="margin-bottom:0">Các tùy chọn này được lưu trên trình duyệt hiện tại (bản demo mô phỏng) và không làm ẩn thông báo trong <a href="notifications.html">Trung tâm thông báo</a>.</p>
+            </section>
+          </div>
+
+          <div class="side">
+            <section class="card mb24" aria-labelledby="st-account-h">
+              <h2 id="st-account-h" style="margin:0 0 10px;font-size:24px">Tài khoản đang đăng nhập</h2>
+              <div id="st-account"><div class="loading"><span class="spinner"></span><span>Đang tải…</span></div></div>
+              <div class="form-actions mt16" style="flex-direction:column;align-items:stretch">
+                <a class="btn ghost block" href="profile.html">Mở hồ sơ cá nhân</a>
+                <a class="btn ghost block" href="notifications.html" id="st-link-notes">Trung tâm thông báo</a>
+              </div>
+            </section>
+
+            <section class="danger-zone" aria-labelledby="st-danger-h">
+              <h2 id="st-danger-h" style="margin:0 0 4px;font-size:22px">Vùng nguy hiểm</h2>
+              <p class="small muted" style="margin:0 0 12px">Đặt lại dữ liệu demo sẽ khôi phục toàn bộ tài khoản, vùng đất, địa danh, bài học, bài tập và kết quả về trạng thái ban đầu. Mọi thay đổi em hoặc giáo viên đã tạo sẽ bị xóa và không thể hoàn tác.</p>
+              <button type="button" class="btn danger-ghost block" id="st-reset">Đặt lại dữ liệu demo…</button>
+              <p class="tiny muted mt8" style="margin-bottom:0">Sau khi đặt lại, em vẫn đăng nhập nếu đang dùng tài khoản demo có sẵn (admin, giáo viên, học sinh).</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/settings.js"></script>
+</body>
+</html>

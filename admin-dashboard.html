@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard quản trị GeoAtlas – thống kê tài khoản, nội dung học tập và nhật ký hoạt động của hệ thống.">
+  <title>Dashboard quản trị · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="admin-dashboard" data-roles="admin" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell">
+      <section class="welcome" aria-labelledby="w-greet">
+        <div>
+          <span class="kicker" id="w-kicker">Quản trị viên</span>
+          <h1 id="w-greet">Chào quản trị viên!</h1>
+          <p id="w-sub">Đang tổng hợp tình hình hệ thống…</p>
+        </div>
+        <div class="w-actions">
+          <a class="btn" href="admin-user-management.html">Quản lý tài khoản</a>
+          <a class="btn ghost" href="admin-config.html">Cấu hình hệ thống</a>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0" aria-label="Thống kê tài khoản">
+        <div class="stats" id="a-stats1">
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0" aria-label="Thống kê nội dung">
+        <div class="stats" id="a-stats2">
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="split-wide">
+          <div>
+            <div class="card mb24">
+              <div class="flex-between mb12">
+                <div>
+                  <h3 style="margin:0;font-size:22px">Phân bố tài khoản</h3>
+                  <p class="small muted" style="margin:3px 0 0">Số lượng tài khoản theo vai trò và theo trạng thái hoạt động.</p>
+                </div>
+                <span class="pill sand">Toàn hệ thống</span>
+              </div>
+              <div id="a-bars"><div class="loading"><span class="spinner"></span><span>Đang tải số liệu…</span></div></div>
+            </div>
+
+            <div class="sec-title">
+              <div>
+                <h2>Nhật ký hoạt động</h2>
+                <p>12 hoạt động mới nhất được ghi nhận trên hệ thống.</p>
+              </div>
+              <span class="pill sand lg">Audit log</span>
+            </div>
+            <div id="a-logs"><div class="loading"><span class="spinner"></span><span>Đang tải nhật ký…</span></div></div>
+          </div>
+
+          <div>
+            <div class="card mb24">
+              <div class="flex-between mb12">
+                <h3 style="margin:0;font-size:20px">Tài khoản chờ duyệt</h3>
+                <span id="a-pending-pill"></span>
+              </div>
+              <div id="a-pending"><div class="loading"><span class="spinner"></span><span>Đang tải…</span></div></div>
+            </div>
+            <div class="card mb24">
+              <h3 style="margin:0 0 10px;font-size:20px">Trạng thái hệ thống</h3>
+              <div id="a-system"><div class="loading"><span class="spinner"></span><span>Đang tải…</span></div></div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 10px;font-size:20px">Truy cập nhanh</h3>
+              <div class="grid" style="gap:8px" id="a-quick"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/admin-dashboard.js"></script>
+</body>
+</html>

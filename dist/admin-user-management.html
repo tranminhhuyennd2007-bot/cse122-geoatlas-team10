@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản lý tài khoản GeoAtlas – thêm, duyệt, khóa, phân quyền và xóa tài khoản học sinh, giáo viên, quản trị viên.">
+  <title>Quản lý tài khoản · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="admin-user-management" data-roles="admin" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell">
+      <div class="pagehead">
+        <div class="flex-between">
+          <div>
+            <span class="kicker info">Quản trị · Tài khoản</span>
+            <h1>Quản lý tài khoản</h1>
+            <p>Thêm, duyệt, khóa hoặc xóa tài khoản học sinh, giáo viên và quản trị viên. Mọi thao tác đều được ghi vào nhật ký hoạt động của hệ thống.</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn ghost" href="admin-dashboard.html">Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top:10px" aria-label="Quản lý tài khoản">
+        <div class="stats" id="um-stats">
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+        </div>
+
+        <div class="tabs mt24" id="um-tabs" role="tablist" aria-label="Lọc theo vai trò và trạng thái">
+          <button type="button" data-tab="all" class="on" role="tab" aria-selected="true">Tất cả <span class="cnt" id="cnt-all">0</span></button>
+          <button type="button" data-tab="student" role="tab" aria-selected="false">Học sinh <span class="cnt" id="cnt-student">0</span></button>
+          <button type="button" data-tab="teacher" role="tab" aria-selected="false">Giáo viên <span class="cnt" id="cnt-teacher">0</span></button>
+          <button type="button" data-tab="admin" role="tab" aria-selected="false">Quản trị viên <span class="cnt" id="cnt-admin">0</span></button>
+          <button type="button" data-tab="pending" role="tab" aria-selected="false">Chờ duyệt <span class="cnt" id="cnt-pending">0</span></button>
+          <button type="button" data-tab="locked" role="tab" aria-selected="false">Đã khóa <span class="cnt" id="cnt-locked">0</span></button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="um-search" placeholder="Tìm theo tên, email hoặc lớp…" aria-label="Tìm tài khoản" autocomplete="off">
+          </div>
+          <select id="um-role" aria-label="Lọc theo vai trò">
+            <option value="all">Mọi vai trò</option>
+            <option value="student">Học sinh</option>
+            <option value="teacher">Giáo viên</option>
+            <option value="admin">Quản trị viên</option>
+          </select>
+          <select id="um-status" aria-label="Lọc theo trạng thái">
+            <option value="all">Mọi trạng thái</option>
+            <option value="active">Hoạt động</option>
+            <option value="pending">Chờ duyệt</option>
+            <option value="locked">Đã khóa</option>
+          </select>
+          <span class="count-note" id="um-count"></span>
+          <button type="button" class="btn sm" id="um-add">Thêm tài khoản</button>
+        </div>
+
+        <div id="um-table">
+          <div class="loading"><span class="spinner"></span><span>Đang tải danh sách tài khoản…</span></div>
+        </div>
+
+        <p class="small muted mt12">Mẹo: các tài khoản demo dùng mật khẩu chung <b>123456</b>. Giáo viên mới đăng ký sẽ ở trạng thái “Chờ duyệt” cho đến khi được quản trị viên duyệt. Không thể tự khóa hoặc tự xóa tài khoản đang đăng nhập, và hệ thống luôn giữ lại ít nhất một quản trị viên đang hoạt động.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/admin-user-management.js"></script>
+</body>
+</html>

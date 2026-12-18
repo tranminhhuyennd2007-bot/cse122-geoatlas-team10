@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Xem trước bản đồ tương tác GeoAtlas: 9 vùng đất, lớp địa hình và khí hậu.">
+  <title>Bản đồ mẫu · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="visitor-preview" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell pagehead">
+      <div class="flex-between">
+        <div>
+          <span class="kicker">Khách · Bản đồ mẫu</span>
+          <h1>Xem trước bản đồ Việt Nam</h1>
+          <p>Chạm vào một vùng đất trên bản đồ hoặc chọn trong danh sách để xem thông tin tóm tắt. Đăng ký tài khoản học sinh để mở khóa địa danh, công cụ, bài học và quiz.</p>
+        </div>
+        <a class="btn" id="preview-cta" href="register.html">Đăng ký để khám phá đầy đủ</a>
+      </div>
+    </div>
+
+    <div class="subbar">
+      <div class="row">
+        <div class="seg" id="mode-seg" role="tablist" aria-label="Chế độ tô màu bản đồ">
+          <button type="button" class="on" data-mode="region" role="tab" aria-selected="true">Vùng miền</button>
+          <button type="button" data-mode="terrain" role="tab" aria-selected="false">Địa hình</button>
+          <button type="button" data-mode="climate" role="tab" aria-selected="false">Khí hậu</button>
+        </div>
+        <span class="small muted" id="mode-note">9 vùng kinh tế – địa lý (phân loại minh họa theo 34 tỉnh/thành sau sáp nhập).</span>
+        <button class="btn ghost sm" id="btn-reset-view" type="button" style="margin-left:auto">Về toàn bản đồ</button>
+      </div>
+    </div>
+
+    <div class="shell">
+      <div class="map-layout">
+        <div>
+          <div class="map-card">
+            <div id="map" role="application" aria-label="Bản đồ tương tác Việt Nam"><div class="map-skel"><span class="spinner"></span><span>Đang tải bản đồ…</span></div></div>
+            <div class="legend" id="map-legend" aria-live="polite"></div>
+            <div class="map-note">
+              <span id="map-status">Nền bản đồ: OpenStreetMap · Biên giới: GeoJSON 34 tỉnh/thành (2025)</span>
+              <span>Gợi ý: lăn chuột để thu phóng, kéo để di chuyển.</span>
+            </div>
+            <div class="alert warn map-fallback-note" id="tile-note" hidden></div>
+          </div>
+
+          <section id="region-detail" aria-live="polite" class="mt24"></section>
+        </div>
+
+        <aside class="side">
+          <div class="layer-panel">
+            <h3>Danh sách vùng</h3>
+            <p class="lp-sub">Bấm để xem nhanh thông tin tóm tắt của vùng.</p>
+            <div class="zlist" id="zlist">
+              <div class="loading"><span class="spinner"></span><span>Đang tải danh sách…</span></div>
+            </div>
+          </div>
+          <div class="card tight mt16">
+            <b style="display:block;margin-bottom:4px">Mở khóa toàn bộ hành trình</b>
+            <p class="small muted" style="margin:0 0 10px">Học sinh được khám phá 16 địa danh, mở công cụ bí mật của Robinson, làm quiz có giải thích và nộp bài tập.</p>
+            <a class="btn block sm" href="register.html">Tạo tài khoản học sinh</a>
+            <a class="btn ghost block sm mt8" href="login.html">Đã có tài khoản</a>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section">
+        <div class="cta-band">
+          <div>
+            <span class="kicker">Sẵn sàng khám phá?</span>
+            <h2>Đăng ký để Robinson dẫn em đi hết 9 vùng đất</h2>
+            <p>Địa danh, công cụ bí mật, câu chuyện, bài học gắn bản đồ và quiz giải thích — tất cả đang chờ em ở phía sau cánh cửa đăng ký.</p>
+          </div>
+          <div class="flex flex-wrap">
+            <a class="btn big" href="register.html">Đăng ký ngay</a>
+            <a class="btn big ghost" href="login.html" style="color:#ece3cb">Đăng nhập</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/map-core.js"></script>
+  <script src="js/modules/visitor-preview.js"></script>
+</body>
+</html>

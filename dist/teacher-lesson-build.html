@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Soạn và đăng bài học theo vùng đất trên GeoAtlas – chọn vùng, lớp chồng liên quan, địa danh gắn kèm và xem trước vị trí trên bản đồ.">
+  <title>Soạn &amp; đăng bài học · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="teacher-lesson-build" data-roles="teacher" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell pagehead">
+      <div class="flex-between">
+        <div>
+          <span class="kicker">Giáo viên · Nội dung học tập</span>
+          <h1>Soạn &amp; đăng bài học</h1>
+          <p>Viết bài học gắn với từng vùng đất, chọn các lớp chồng và địa danh liên quan. Bài học “Đã đăng” sẽ xuất hiện ngay trong trang bản đồ của học sinh.</p>
+        </div>
+        <a class="btn ghost sm" href="teacher-dashboard.html">← Dashboard</a>
+      </div>
+    </div>
+
+    <div class="shell section" style="padding-top:12px">
+      <div class="layers-layout">
+        <aside class="side">
+          <div class="layer-panel">
+            <h3>Danh sách bài học</h3>
+            <p class="lp-sub" id="lb-count">Đang tải…</p>
+            <select id="lb-filter" aria-label="Lọc bài học theo trạng thái" style="margin-bottom:10px">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="published">Đã đăng</option>
+              <option value="draft">Bản nháp</option>
+              <option value="archived">Lưu trữ</option>
+            </select>
+            <div id="lb-list">
+              <div class="loading"><span class="spinner"></span><span>Đang tải bài học…</span></div>
+            </div>
+            <button type="button" class="btn sm block mt12" id="lb-add">Tạo bài học mới</button>
+          </div>
+
+          <div class="card tight mt16">
+            <b style="display:block;margin-bottom:6px">Xem trước vị trí vùng</b>
+            <div class="map-card" style="padding:0;border:0;background:none">
+              <div id="lb-map" class="gmap small" role="application" aria-label="Bản đồ xem trước vùng của bài học"><div class="map-skel"><span class="spinner"></span><span>Đang tải bản đồ…</span></div></div>
+            </div>
+            <p class="small muted" id="lb-map-note" style="margin:8px 0 0">Bản đồ sẽ khoanh sáng vùng của bài học đang chọn.</p>
+          </div>
+        </aside>
+
+        <div>
+          <section class="card" id="lb-editor" aria-live="polite">
+            <div class="loading"><span class="spinner"></span><span>Đang tải…</span></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/map-core.js"></script>
+  <script src="js/modules/teacher-lesson-build.js"></script>
+</body>
+</html>

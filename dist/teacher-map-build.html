@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thiết kế lớp chồng bản đồ GeoAtlas – thêm lớp, chỉnh bảng màu, nhãn phân bậc và nhập dữ liệu từng vùng, xem trước trực tiếp trên bản đồ.">
+  <title>Thiết kế bản đồ &amp; lớp chồng · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="teacher-map-build" data-roles="teacher" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell pagehead">
+      <div class="flex-between">
+        <div>
+          <span class="kicker">Giáo viên · Nội dung bản đồ</span>
+          <h1>Thiết kế bản đồ &amp; lớp chồng</h1>
+          <p>Tạo và tinh chỉnh các lớp chồng (địa hình, khí hậu, dân số, kinh tế…): bảng màu, nhãn phân bậc và dữ liệu từng vùng. Bản đồ xem trước cập nhật ngay khi thầy cô lưu.</p>
+        </div>
+        <a class="btn ghost sm" href="teacher-dashboard.html">← Dashboard</a>
+      </div>
+    </div>
+
+    <div class="shell section" style="padding-top:12px">
+      <div class="layers-layout">
+        <aside class="side">
+          <div class="layer-panel">
+            <h3>Lớp chồng bản đồ</h3>
+            <p class="lp-sub">Chọn một lớp để xem trước trên bản đồ và chỉnh sửa. Lớp mặc định không thể xóa.</p>
+            <div id="mb-layer-list">
+              <div class="loading"><span class="spinner"></span><span>Đang tải lớp chồng…</span></div>
+            </div>
+            <button type="button" class="btn sm block mt12" id="mb-add-layer">Thêm lớp chồng mới</button>
+          </div>
+
+          <div class="card tight mt16">
+            <b style="display:block;margin-bottom:6px">Vùng đất</b>
+            <p class="small muted" style="margin:0 0 10px">Chạm vào một vùng trên bản đồ hoặc nút bên dưới để nhập giá trị, mức phân bậc và ghi chú cho lớp đang chọn.</p>
+            <div id="mb-region-chips" class="flex flex-wrap gap-sm"></div>
+          </div>
+        </aside>
+
+        <div>
+          <div class="map-card">
+            <div id="map" class="gmap" role="application" aria-label="Bản đồ xem trước lớp chồng"><div class="map-skel"><span class="spinner"></span><span>Đang tải bản đồ…</span></div></div>
+            <div class="legend" id="mb-legend" aria-live="polite"></div>
+            <div class="map-note"><span id="mb-status">Đang chuẩn bị bản đồ…</span></div>
+            <div class="alert warn map-fallback-note" id="mb-tile-note" hidden></div>
+          </div>
+
+          <div class="split mt24" style="align-items:start">
+            <section class="card" id="mb-layer-editor" aria-live="polite">
+              <div class="loading"><span class="spinner"></span><span>Đang tải…</span></div>
+            </section>
+            <section class="card" id="mb-region-editor" aria-live="polite">
+              <div class="loading"><span class="spinner"></span><span>Đang tải…</span></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/map-core.js"></script>
+  <script src="js/modules/teacher-map-build.js"></script>
+</body>
+</html>

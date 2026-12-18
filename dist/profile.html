@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hồ sơ cá nhân GeoAtlas – cập nhật thông tin hiển thị, màu đại diện và đổi mật khẩu đăng nhập.">
+  <title>Hồ sơ cá nhân · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="profile" data-roles="student,teacher,admin" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell">
+      <div class="pagehead">
+        <div class="flex-between">
+          <div>
+            <span class="kicker">Tài khoản · Hồ sơ</span>
+            <h1>Hồ sơ cá nhân</h1>
+            <p>Quản lý thông tin hiển thị, màu đại diện và mật khẩu đăng nhập của em trên GeoAtlas.</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn ghost" href="index.html" id="pf-home">← Không gian làm việc</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top:10px" aria-label="Hồ sơ cá nhân">
+        <div class="stats mb24" id="pf-stats" aria-label="Hoạt động học tập">
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+        </div>
+
+        <div class="split-wide">
+          <div>
+            <section class="card mb24" aria-labelledby="pf-info-h">
+              <div class="flex gap-sm mb16" style="gap:16px;align-items:center">
+                <span class="avatar xl" id="pf-avatar" style="background:#e9c77a" aria-hidden="true">–</span>
+                <div class="grow">
+                  <h2 id="pf-info-h" style="margin:0;font-size:24px">Thông tin cá nhân</h2>
+                  <div class="flex gap-sm mt8" style="flex-wrap:wrap;align-items:center">
+                    <span id="pf-show-role"></span>
+                    <span class="small muted" id="pf-show-email"></span>
+                  </div>
+                </div>
+              </div>
+
+              <form id="pf-form" novalidate autocomplete="off">
+                <div class="form-grid2">
+                  <div class="field">
+                    <label for="m-name">Họ và tên *</label>
+                    <input id="m-name" type="text" maxlength="60" placeholder="VD: Trần Minh Huyền">
+                    <div class="err-msg"></div>
+                  </div>
+                  <div class="field">
+                    <label for="m-email">Email đăng nhập</label>
+                    <input id="m-email" type="email" disabled>
+                    <div class="hint">Email dùng để đăng nhập và không thể tự thay đổi. Liên hệ quản trị viên nếu cần cập nhật.</div>
+                  </div>
+                  <div class="field" style="grid-column:1/-1">
+                    <label for="m-className" id="pf-classLabel">Lớp *</label>
+                    <input id="m-className" type="text" maxlength="60" placeholder="VD: 12A1">
+                    <div class="err-msg"></div>
+                  </div>
+                  <div class="field" style="grid-column:1/-1">
+                    <label>Màu đại diện</label>
+                    <div class="chips-check" id="pf-colors"></div>
+                    <div class="hint">Màu này xuất hiện trên ảnh đại diện, đầu bài đã nộp và một số thẻ thông tin trong lớp.</div>
+                  </div>
+                </div>
+                <div class="form-actions mt16">
+                  <button type="submit" class="btn" id="pf-save">Lưu thay đổi</button>
+                  <button type="button" class="btn ghost" id="pf-reset">Hoàn tác</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="pw-h">
+              <div class="flex-between mb12">
+                <div>
+                  <h2 id="pw-h" style="margin:0;font-size:24px">Đổi mật khẩu</h2>
+                  <p class="small muted" style="margin:3px 0 0">Mật khẩu mới cần tối thiểu 6 ký tự. Sau khi đổi, em vẫn tiếp tục đăng nhập trên thiết bị này.</p>
+                </div>
+                <span class="pill sand">Bảo mật</span>
+              </div>
+              <form id="pw-form" novalidate autocomplete="off">
+                <div class="form-grid2">
+                  <div class="field" style="grid-column:1/-1">
+                    <label for="pw-cur">Mật khẩu hiện tại *</label>
+                    <input id="pw-cur" type="password" maxlength="60" placeholder="Nhập mật khẩu đang dùng" autocomplete="current-password">
+                    <div class="err-msg"></div>
+                  </div>
+                  <div class="field">
+                    <label for="pw-new">Mật khẩu mới *</label>
+                    <input id="pw-new" type="password" maxlength="60" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password">
+                    <div class="pw-meter" id="pw-meter"><i></i><i></i><i></i><i></i></div>
+                    <div class="hint" id="pw-hint">Tối thiểu 6 ký tự.</div>
+                    <div class="err-msg"></div>
+                  </div>
+                  <div class="field">
+                    <label for="pw-confirm">Nhập lại mật khẩu mới *</label>
+                    <input id="pw-confirm" type="password" maxlength="60" placeholder="Nhập lại để xác nhận" autocomplete="new-password">
+                    <div class="err-msg"></div>
+                  </div>
+                </div>
+                <div class="form-actions mt16">
+                  <button type="submit" class="btn" id="pw-save">Cập nhật mật khẩu</button>
+                  <button type="button" class="btn ghost" id="pw-reset">Xóa các ô</button>
+                </div>
+              </form>
+              <div class="alert info mt16" id="pw-note"></div>
+            </section>
+          </div>
+
+          <div class="side">
+            <section class="card mb24" aria-labelledby="pf-meta-h">
+              <h2 id="pf-meta-h" style="margin:0 0 6px;font-size:24px">Tài khoản</h2>
+              <p class="small muted" style="margin:0 0 8px">Thông tin do hệ thống ghi nhận.</p>
+              <div id="pf-meta"><div class="loading"><span class="spinner"></span><span>Đang tải…</span></div></div>
+            </section>
+
+            <section class="card" aria-labelledby="pf-link-h">
+              <h2 id="pf-link-h" style="margin:0 0 10px;font-size:24px">Liên kết nhanh</h2>
+              <div class="form-actions" style="flex-direction:column;align-items:stretch;margin-top:0">
+                <a class="btn ghost block" href="notifications.html" id="pf-link-notes">Trung tâm thông báo</a>
+                <a class="btn ghost block" href="settings.html">Cài đặt giao diện &amp; âm thanh</a>
+              </div>
+              <p class="small muted mt12" style="margin-bottom:0">Quên mật khẩu hiện tại? Em có thể đăng xuất rồi dùng chức năng <a href="forgot-password.html">Quên mật khẩu</a> ở trang đăng nhập.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/profile.js"></script>
+</body>
+</html>

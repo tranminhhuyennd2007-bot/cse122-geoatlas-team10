@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nộp bài tập Địa lý trên GeoAtlas – xem bài đang mở, trạng thái bài nộp, điểm số và nhận xét của giáo viên.">
+  <title>Bài tập &amp; nộp bài · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="student-submission" data-roles="student" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell pagehead">
+      <div class="flex-between">
+        <div>
+          <span class="kicker">Học sinh · Nộp bài</span>
+          <h1>Bài tập &amp; bài nộp</h1>
+          <p>Xem các bài tập đang mở, viết bài làm của em và theo dõi trạng thái chấm bài. Bài được giáo viên trả lại sẽ có nhận xét để em làm lại.</p>
+        </div>
+        <a class="btn ghost sm" href="student-dashboard.html">← Về dashboard</a>
+      </div>
+    </div>
+
+    <div class="shell section" style="padding-top:12px">
+      <div class="stats mb24" id="sub-stats">
+        <div><span class="skeleton" style="display:block;height:60px"></span></div>
+        <div><span class="skeleton" style="display:block;height:60px"></span></div>
+        <div><span class="skeleton" style="display:block;height:60px"></span></div>
+        <div><span class="skeleton" style="display:block;height:60px"></span></div>
+      </div>
+
+      <div class="tabs" id="sub-tabs" role="tablist" aria-label="Lọc bài tập"></div>
+      <div id="sub-list" aria-live="polite">
+        <div class="loading"><span class="spinner"></span><span>Đang tải bài tập…</span></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/student-submission.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trung tâm thông báo GeoAtlas – xem thông báo bài tập, kết quả chấm bài, bài học mới và tin tức từ hệ thống.">
+  <title>Trung tâm thông báo · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="notifications" data-roles="student,teacher,admin" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell">
+      <div class="pagehead">
+        <div class="flex-between">
+          <div>
+            <span class="kicker">Tài khoản · Thông báo</span>
+            <h1>Trung tâm thông báo</h1>
+            <p>Cập nhật bài tập mới, kết quả chấm bài, nội dung vừa đăng và các tin tức chung từ giáo viên, quản trị viên.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn sm" id="nt-readall">Đánh dấu tất cả đã đọc</button>
+            <a class="btn ghost sm" href="profile.html">Hồ sơ</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top:10px" aria-label="Danh sách thông báo">
+        <div class="toolbar">
+          <div class="tabs" id="nt-tabs" role="tablist" aria-label="Lọc theo trạng thái đọc">
+            <button type="button" data-tab="all" class="on" role="tab" aria-selected="true">Tất cả <span class="cnt" id="cnt-all">0</span></button>
+            <button type="button" data-tab="unread" role="tab" aria-selected="false">Chưa đọc <span class="cnt" id="cnt-unread">0</span></button>
+          </div>
+          <select id="nt-type" aria-label="Lọc theo loại thông báo">
+            <option value="all">Tất cả loại</option>
+            <option value="info">Thông tin</option>
+            <option value="success">Thành công</option>
+            <option value="warning">Cảnh báo</option>
+            <option value="err">Lỗi</option>
+          </select>
+          <span class="count-note" id="nt-count"></span>
+        </div>
+
+        <div class="nlist" id="nt-list" aria-live="polite">
+          <div class="loading"><span class="spinner"></span><span>Đang tải thông báo…</span></div>
+        </div>
+
+        <p class="small muted mt16" style="margin-bottom:0">Bấm vào một thông báo để đánh dấu đã đọc và mở nội dung liên quan (nếu có). Thông báo gắn nhãn <span class="pill sand">Chung</span> được gửi tới tất cả mọi người; các thông báo còn lại gửi riêng cho em.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+GeoAtlas — Liên kết thiết kế & Design token
+=============================================
+
+1. LIÊN KẾT DEMO THAM CHIẾU
+----------------------------
+- Canva demo (do sinh viên cung cấp): https://canva.link/2g2q4vyal3vdexc
+  (Bộ slide "Robinson & bài học địa lý Việt Nam" — dùng làm nguồn cảm hứng
+   màu sắc, font, tinh thần "adventure journal" của giao diện.)
+- Dự án không dùng Figma riêng; giao diện được hiện thực trực tiếp bằng
+  HTML/CSS theo các token dưới đây (nguồn: css/style.css).
+
+2. DESIGN TOKEN (đồng bộ với css/style.css)
+-------------------------------------------
+Theme TỐI (mặc định, :root)
+  --blue      #1f4d4b   xanh rêu trung
+  --blue-d    #163836   xanh rêu đậm (nền header, chữ trên nền vàng)
+  --yellow    #e9c77a   vàng cát (nhấn chính)
+  --sand      #e9c77a   vàng cát (viền, nhãn, icon nhấn)
+  --red       #d9735a   đỏ san hô (nhấn phụ, vòng la bàn logo)
+  --cream     #1b2927   nền chính (xanh-đen)
+  --card      #243532   nền thẻ
+  --card2     #2c403c   nền thẻ phụ / hover
+  --ink       #ece3cb   chữ chính (kem nhạt)
+  --muted     #a3b3ad   chữ phụ
+  --line      #3c5550   viền
+  --dark      #1b2927   chữ đậm trên nền sáng
+  --ok        #06d6a0   thành công   (nền rgba(6,214,160,.14))
+  --warn      #ffb703   cảnh báo     (nền rgba(255,183,3,.14))
+  --info      #00b4d8   thông tin    (nền rgba(0,180,216,.14))
+  --err       #ff6b6b   lỗi          (nền rgba(255,107,107,.14))
+  --purple    #a66cff   tím nhấn     (nền rgba(166,108,255,.16))
+
+Theme SÁNG ([data-theme="light"])
+  --blue      #2b6e6a     --blue-d    #1f5350
+  --yellow    #c9992e     --red       #c9563a
+  --cream     #f4efe1 (kem)            --card   #fffdf6   --card2 #f3ecd9
+  --ink       #22332f     --muted     #5f716c     --line  #d8cfb7
+  --sand      #b07e1c     --dark      #22322f
+  --ok        #0b9e7b     --warn      #b97f00
+  --info      #0882a0     --err       #c9453e     --purple #7b45d6
+
+Chữ & khoảng cách
+  --ff-display : "Be Vietnam Pro", "Segoe UI", Arial, sans-serif  (tiêu đề, số lớn — weight 800/900)
+  --ff-body    : "Be Vietnam Pro", "Segoe UI", Arial, sans-serif  (nội dung — 400/500/600/700)
+  --radius     : 14px      --radius-sm : 10px      --radius-lg : 22px
+  --shadow     : 0 18px 40px rgba(0,0,0,.28)       (tối)
+                 0 18px 40px rgba(60,45,10,.14)    (sáng)
+  --shadow-sm  : 0 6px 18px rgba(0,0,0,.22) / rgba(60,45,10,.10)
+  --header-h   : 118px (thanh trên + thanh điều hướng)
+
+3. THÀNH PHẦN GIAO DIỆN TIÊU BIỂU
+---------------------------------
+- Logo: la bàn tròn — vòng đỏ #d9735a, tâm vàng #e9c77a trên nền xanh đậm.
+- Header 2 tầng: thanh trên (logo + nút âm thanh + chuông thông báo có badge
+  đỏ san hô + menu tài khoản); thanh dưới là điều hướng theo vai trò, mục
+  đang xem tô nền vàng #e9c77a chữ xanh đậm.
+- Thẻ (.card): nền --card, viền --line, bo --radius, tiêu đề Be Vietnam Pro 800.
+- Nút: chính (nền vàng, chữ xanh đậm), ghost (viền), info/ok/danger/dark,
+  kích thước sm/xs/big/block.
+- Pill trạng thái: ok/info/warn/err/purple/sand/muted; thanh tiến độ .bar
+  với 4 bậc màu (#3f5b55 → #4f9d9a → #e9c77a → #f08a5d) dùng cho lớp chồng.
+- Biểu mẫu: nhãn trên, ô nền --cream, lỗi cạnh trường (.field.invalid +
+  .err-msg), thanh độ mạnh mật khẩu 4 mức, công tắc .switch 42×24.
+- Thông báo: .nitem (chấm chưa đọc bên phải, icon loại .nic), toast góc
+  màn hình, hộp thoại xác nhận (modal) cho thao tác nguy hiểm.
+- Bản đồ: Leaflet + tiles OSM; tỉnh tô theo 9 vùng; tooltip nền #163836
+  viền #e9c77a; ghim địa danh có nhãn; nút chế độ tô dạng pill.
+- Bạn đồng hành Robinson: nhân vật góc dưới kèm bong bóng gợi ý ngắn.
+- Chuyển động nhẹ: nhấp ghim, thanh tiến độ chạy, toast trượt vào, hover
+  nâng thẻ; tôn trọng prefers-reduced-motion.
+
+4. LUỒNG MÀN HÌNH (23 trang)
+----------------------------
+Khách:   index → visitor-preview → register → login → forgot-password
+Học sinh: student-dashboard → student-map → student-layers → student-quiz
+          → student-submission ; chung: profile, settings, notifications
+Giáo viên: teacher-dashboard → teacher-region-manage → teacher-map-build
+          → teacher-lesson-build → teacher-assignment ; chung như trên
+Quản trị: admin-dashboard → admin-user-management → admin-config ; chung
+Lỗi:     403 (sai quyền) · 404 (không tồn tại)
+
+5. GHI CHÚ
+----------
+- Ảnh: assets/images/hero.jpg (hero trang chủ) và assets/images/zones/*
+  (minh họa vùng đất trong thẻ địa danh, bài học).
+- Icon: bộ SVG inline 24×24, nét 2, đầu nét tròn (GeoApp.icon) — không phụ
+  thuộc thư viện icon ngoài.
+- Thiết kế đáp ứng breakpoint tại css/responsive.css (≤ 1024px tablet,
+  ≤ 900px và ≤ 600px mobile).

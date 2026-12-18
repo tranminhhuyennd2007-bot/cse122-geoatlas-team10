@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng ký tài khoản GeoAtlas – học sinh hoặc giáo viên.">
+  <title>Đăng ký · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="register" data-roles="guest" data-no-footer>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="authWrap">
+      <section class="auth wider" aria-labelledby="reg-title">
+        <span class="kicker">Gia nhập hành trình</span>
+        <h1 id="reg-title">Tạo tài khoản GeoAtlas</h1>
+        <p class="sub">Chọn vai trò phù hợp. Tài khoản học sinh được sử dụng ngay; tài khoản giáo viên sẽ được quản trị viên duyệt trước khi đăng nhập.</p>
+        <div class="msg" id="reg-msg" role="alert" aria-live="assertive"></div>
+        <div id="reg-closed" class="alert warn" hidden></div>
+
+        <form class="form" id="reg-form" novalidate>
+          <div class="field">
+            <span class="label" id="role-label">Em đăng ký với vai trò</span>
+            <div class="radio-cards" style="grid-template-columns:repeat(2,1fr)" role="radiogroup" aria-labelledby="role-label">
+              <label class="radio-card"><input type="radio" name="role" value="student" checked><span class="rc"><b>Học sinh</b><span>Khám phá bản đồ, làm quiz, nộp bài tập — dùng được ngay</span></span></label>
+              <label class="radio-card"><input type="radio" name="role" value="teacher"><span class="rc"><b>Giáo viên</b><span>Soạn bài học, giao và chấm bài — cần quản trị viên duyệt</span></span></label>
+            </div>
+          </div>
+          <div class="form-grid2">
+            <div class="field" id="f-name">
+              <label for="name">Họ và tên</label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="vd: Trần Minh Huyền" required>
+              <span class="err-msg">Vui lòng nhập họ tên (ít nhất 2 ký tự).</span>
+            </div>
+            <div class="field" id="f-class">
+              <label for="className" id="class-label">Lớp</label>
+              <input type="text" id="className" name="className" placeholder="vd: 12A1" maxlength="40">
+              <span class="err-msg">Vui lòng nhập lớp (vd: 12A1).</span>
+            </div>
+          </div>
+          <div class="field" id="f-email">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="vd: minhhuyen@geoatlas.vn" required>
+            <span class="err-msg">Email không hợp lệ hoặc đã được sử dụng.</span>
+          </div>
+          <div class="form-grid2">
+            <div class="field" id="f-password">
+              <label for="password">Mật khẩu</label>
+              <div class="pw-wrap">
+                <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" required>
+                <button type="button" class="toggle-pw" data-pw-toggle aria-label="Hiện mật khẩu"></button>
+              </div>
+              <div class="pw-meter" id="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span class="hint" id="pw-hint">Tối thiểu 6 ký tự.</span>
+              <span class="err-msg">Mật khẩu cần ít nhất 6 ký tự.</span>
+            </div>
+            <div class="field" id="f-confirm">
+              <label for="confirm">Nhập lại mật khẩu</label>
+              <div class="pw-wrap">
+                <input type="password" id="confirm" name="confirm" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+                <button type="button" class="toggle-pw" data-pw-toggle aria-label="Hiện mật khẩu"></button>
+              </div>
+              <span class="err-msg">Mật khẩu nhập lại chưa khớp.</span>
+            </div>
+          </div>
+          <div class="field" id="f-agree">
+            <label class="check"><input type="checkbox" id="agree" name="agree"><span>Em đồng ý tuân thủ nội quy học tập và hiểu rằng đây là dữ liệu mô phỏng được lưu trên trình duyệt.</span></label>
+            <span class="err-msg">Em cần đồng ý với nội quy trước khi đăng ký.</span>
+          </div>
+          <button class="btn big block" type="submit" id="reg-submit">Tạo tài khoản</button>
+        </form>
+
+        <div id="reg-done" hidden></div>
+        <p class="alt" id="reg-alt">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/auth.js"></script>
+</body>
+</html>

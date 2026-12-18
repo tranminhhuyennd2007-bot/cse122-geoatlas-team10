@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lớp chồng kiến thức GeoAtlas – bật nhiều lớp địa hình, khí hậu, dân cư, kinh tế trên cùng bản đồ và xem phân tích tổng hợp từng vùng.">
+  <title>Lớp chồng kiến thức · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="student-layers" data-roles="student" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell pagehead">
+      <div class="flex-between">
+        <div>
+          <span class="kicker info">Học sinh · Lớp chồng kiến thức</span>
+          <h1>Lớp chồng bản đồ</h1>
+          <p>Bật nhiều lớp chồng cùng lúc để quan sát mối liên hệ giữa địa hình, khí hậu, dân cư và kinh tế. Lớp bật sau cùng sẽ tô màu bản đồ; chạm vào một vùng để xem phân tích tổng hợp.</p>
+        </div>
+        <a class="btn ghost sm" href="student-map.html">← Về bản đồ hành trình</a>
+      </div>
+    </div>
+
+    <div class="shell section" style="padding-top:12px">
+      <div class="layers-layout">
+        <aside class="side">
+          <div class="layer-panel">
+            <h3>Lớp chồng kiến thức</h3>
+            <p class="lp-sub">Bật/tắt từng lớp. Lớp bật gần nhất sẽ là lớp tô màu bản đồ.</p>
+            <div id="layer-rows">
+              <div class="loading"><span class="spinner"></span><span>Đang tải các lớp…</span></div>
+            </div>
+            <div class="mt16 range-row">
+              <span class="nowrap">Độ rõ lớp màu</span>
+              <input type="range" id="layer-opacity" min="35" max="100" step="5" value="85" aria-label="Độ rõ của lớp màu trên bản đồ">
+              <span id="layer-opacity-val" class="nowrap">85%</span>
+            </div>
+            <div class="flex gap-sm mt16 flex-wrap">
+              <button type="button" class="btn sm ghost" id="btn-reset-view">Về toàn bản đồ</button>
+              <button type="button" class="btn sm ghost" id="btn-layer-region">Tô màu theo vùng</button>
+            </div>
+          </div>
+          <div class="card tight mt16">
+            <b style="display:block;margin-bottom:6px;font-size:14px">Mẹo quan sát</b>
+            <ul class="small muted" style="margin:0;padding-left:1.1em">
+              <li>So sánh lớp Khí hậu với lớp Địa hình để thấy độ cao càng lớn, nhiệt độ càng giảm.</li>
+              <li>Bật lớp Dân cư rồi đến lớp Kinh tế để giải thích vì sao dân tập trung ở đồng bằng, ven biển.</li>
+              <li>Đổi thứ tự bật lớp để xem cùng lúc nhiều góc nhìn trên cùng một bản đồ.</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div>
+          <div class="map-card">
+            <div id="map" role="application" aria-label="Bản đồ lớp chồng kiến thức Việt Nam"><div class="map-skel"><span class="spinner"></span><span>Đang tải bản đồ…</span></div></div>
+            <div class="legend" id="map-legend" aria-live="polite"></div>
+            <div class="map-note">
+              <span id="map-status">Nền bản đồ: OpenStreetMap · Biên giới: GeoJSON 34 tỉnh/thành (2025)</span>
+              <span id="layer-active-note">Chưa bật lớp nào — tô màu theo vùng</span>
+            </div>
+            <div class="alert warn map-fallback-note" id="tile-note" hidden></div>
+          </div>
+
+          <section id="layer-analysis" class="mt24" aria-live="polite">
+            <div class="card"><div class="loading"><span class="spinner"></span><span>Đang tải dữ liệu phân tích…</span></div></div>
+          </section>
+
+          <div class="ai-box mt24" id="ai-box">
+            <div class="ai-head" id="ai-head">Trợ lý lớp chồng <span class="ai-tag">AI mô phỏng</span></div>
+            <p>Trợ lý phân tích vùng đang chọn và gợi ý nên bật những lớp nào, theo thứ tự ra sao. Kết quả chỉ là gợi ý — em quyết định <b>Chấp nhận</b>, <b>Chỉnh sửa</b> hoặc <b>Từ chối</b>.</p>
+            <div class="btn-group"><button type="button" class="btn sm" id="btn-ai">Gợi ý lớp chồng cho vùng đang chọn</button></div>
+            <div class="ai-out" id="ai-out" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/map-core.js"></script>
+  <script src="js/modules/student-layers.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bản đồ khám phá 9 vùng đất Việt Nam cùng Robinson & Friday – mở khóa công cụ, địa danh, bài học và quiz.">
+  <title>Bản đồ khám phá · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="student-map" data-roles="student" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell pagehead">
+      <div class="flex-between">
+        <div>
+          <span class="kicker">Học sinh · Bản đồ khám phá</span>
+          <h1>Bản đồ hành trình</h1>
+          <p>Chạm vào một vùng đất để nghe Robinson kể chuyện, dùng công cụ bí mật mở khóa vùng, khám phá địa danh và đọc bài học gắn ngay trên bản đồ.</p>
+        </div>
+        <div class="flex gap-sm" id="map-progress-pill"><span class="pill sand lg">Đang tải tiến độ…</span></div>
+      </div>
+    </div>
+
+    <div class="subbar">
+      <div class="row">
+        <div class="seg" id="mode-seg" role="tablist" aria-label="Chế độ tô màu bản đồ">
+          <button type="button" class="on" data-mode="region" role="tab" aria-selected="true">Vùng miền</button>
+          <button type="button" data-mode="terrain" role="tab" aria-selected="false">Địa hình</button>
+          <button type="button" data-mode="climate" role="tab" aria-selected="false">Khí hậu</button>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="map-search" placeholder="Tìm vùng, tỉnh, địa danh… (vd: Đà Lạt)" aria-label="Tìm kiếm trên bản đồ" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results">
+          <div class="search-results" id="search-results" role="listbox" hidden></div>
+        </div>
+        <span class="small muted" id="mode-note">Màu sắc thể hiện vùng kinh tế – địa lý.</span>
+        <button class="btn ghost sm" id="btn-reset-view" type="button" style="margin-left:auto">Về toàn bản đồ</button>
+      </div>
+    </div>
+
+    <div class="shell">
+      <div class="map-layout">
+        <div>
+          <div class="map-card">
+            <div id="map" role="application" aria-label="Bản đồ khám phá Việt Nam"><div class="map-skel"><span class="spinner"></span><span>Đang tải bản đồ…</span></div></div>
+            <div class="legend" id="map-legend" aria-live="polite"></div>
+            <div class="map-note">
+              <span id="map-status">Nền bản đồ: OpenStreetMap · Biên giới: GeoJSON 34 tỉnh/thành (2025)</span>
+              <span>Ghim đỏ = địa danh chưa khám phá · Ghim xanh ★ = đã khám phá.</span>
+            </div>
+            <div class="alert warn map-fallback-note" id="tile-note" hidden></div>
+            <div class="alert info map-fallback-note" id="overlay-note" hidden></div>
+          </div>
+
+          <section id="region-detail" aria-live="polite" class="mt24"></section>
+        </div>
+
+        <aside class="side">
+          <div class="layer-panel">
+            <h3>Các vùng đất</h3>
+            <p class="lp-sub" id="side-progress-text">Tiến độ hành trình của em</p>
+            <div class="bar mb16"><i id="side-progress-bar" style="width:0%"></i></div>
+            <div class="zlist" id="zlist">
+              <div class="loading"><span class="spinner"></span><span>Đang tải danh sách…</span></div>
+            </div>
+          </div>
+          <div class="card tight mt16">
+            <b style="display:block;margin-bottom:6px">Em đã sẵn sàng kiểm tra?</b>
+            <p class="small muted" style="margin:0 0 10px">Làm quiz theo từng vùng hoặc trộn câu hỏi từ cả 9 vùng để ôn tập tổng hợp.</p>
+            <a class="btn info block sm" href="student-quiz.html">Mở phòng luyện quiz</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/map-core.js"></script>
+  <script src="js/modules/student-map.js"></script>
+</body>
+</html>

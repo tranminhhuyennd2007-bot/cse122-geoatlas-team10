@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cấu hình hệ thống GeoAtlas – thông tin khóa học, quyền đăng ký, vùng đất hiển thị và các lớp chồng bản đồ.">
+  <title>Cấu hình hệ thống · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163836'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d9735a' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23e9c77a'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23e9c77a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="admin-config" data-roles="admin" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell">
+      <div class="pagehead">
+        <div class="flex-between">
+          <div>
+            <span class="kicker info">Quản trị · Cấu hình</span>
+            <h1>Cấu hình hệ thống</h1>
+            <p>Thiết lập thông tin khóa học, quyền đăng ký, vùng đất hiển thị và các lớp chồng bản đồ dùng chung cho toàn bộ người học.</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn ghost" href="admin-dashboard.html">Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top:10px" aria-label="Cấu hình hệ thống">
+        <div class="split-wide">
+          <div>
+            <section class="card mb24" aria-labelledby="cfg-course-h">
+              <div class="flex-between mb12">
+                <div>
+                  <h2 id="cfg-course-h" style="margin:0;font-size:24px">Thông tin khóa học</h2>
+                  <p class="small muted" style="margin:3px 0 0">Hiển thị trên trang chủ, trang đăng ký và phần giới thiệu khóa học.</p>
+                </div>
+                <span class="pill sand">Cơ bản</span>
+              </div>
+              <form id="cfg-course-form" novalidate autocomplete="off">
+                <div class="form-grid2">
+                  <div class="field">
+                    <label for="m-courseName">Tên khóa học *</label>
+                    <input id="m-courseName" type="text" maxlength="100" placeholder="VD: Robinson và bài học địa lý Việt Nam">
+                    <div class="err-msg"></div>
+                  </div>
+                  <div class="field">
+                    <label for="m-schoolYear">Năm học *</label>
+                    <input id="m-schoolYear" type="text" maxlength="30" placeholder="VD: 2026 – 2027">
+                    <div class="err-msg"></div>
+                  </div>
+                  <div class="field" style="grid-column:1/-1">
+                    <label for="m-courseIntro">Giới thiệu khóa học *</label>
+                    <textarea id="m-courseIntro" rows="4" maxlength="600" placeholder="Mô tả ngắn gọn hành trình học tập (tối thiểu 20 ký tự)"></textarea>
+                    <div class="flex-between">
+                      <div class="err-msg"></div>
+                      <div class="char-count" id="cfg-intro-count"></div>
+                    </div>
+                  </div>
+                </div>
+                <label class="check mt12" for="m-allowRegistration">
+                  <input type="checkbox" id="m-allowRegistration">
+                  <span><b>Cho phép đăng ký tài khoản mới</b><br><span class="small muted">Khi tắt, trang Đăng ký sẽ hiển thị thông báo tạm đóng; học sinh và giáo viên mới không thể tự tạo tài khoản.</span></span>
+                </label>
+                <div class="form-actions mt16">
+                  <button type="submit" class="btn" id="cfg-course-save">Lưu thông tin khóa học</button>
+                  <button type="button" class="btn ghost" id="cfg-course-reload">Khôi phục giá trị đã lưu</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="cfg-regions-h">
+              <div class="flex-between mb12">
+                <div>
+                  <h2 id="cfg-regions-h" style="margin:0;font-size:24px">Hiển thị vùng đất</h2>
+                  <p class="small muted" style="margin:3px 0 0">Bật/tắt vùng đất trên bản đồ, danh sách chọn vùng và bài học của học sinh.</p>
+                </div>
+                <span class="count-note" id="cfg-regions-note"></span>
+              </div>
+              <div id="cfg-regions"><div class="loading"><span class="spinner"></span><span>Đang tải danh sách vùng đất…</span></div></div>
+              <p class="small muted mt12" style="margin-bottom:0">Muốn thêm, sửa hoặc lưu trữ vùng đất? Mở <a href="teacher-region-manage.html">Quản lý vùng &amp; địa danh</a>.</p>
+            </section>
+          </div>
+
+          <div class="side">
+            <section class="card mb24" aria-labelledby="cfg-layers-h">
+              <div class="flex-between mb12">
+                <div>
+                  <h2 id="cfg-layers-h" style="margin:0;font-size:24px">Lớp chồng bản đồ</h2>
+                  <p class="small muted" style="margin:3px 0 0">Tắt lớp chồng để ẩn khỏi bảng lớp chồng và bản đồ của học sinh.</p>
+                </div>
+                <span class="count-note" id="cfg-layers-note"></span>
+              </div>
+              <div id="cfg-layers"><div class="loading"><span class="spinner"></span><span>Đang tải lớp chồng…</span></div></div>
+              <p class="small muted mt12" style="margin-bottom:0">Bảng màu và bậc màu của từng lớp được chỉnh trong <a href="teacher-map-build.html">Thiết kế bản đồ &amp; lớp chồng</a>.</p>
+            </section>
+
+            <section class="card" aria-labelledby="cfg-summary-h">
+              <h2 id="cfg-summary-h" style="margin:0 0 6px;font-size:24px">Tóm tắt cấu hình</h2>
+              <p class="small muted" style="margin:0 0 8px">Giá trị đang áp dụng cho toàn hệ thống.</p>
+              <div id="cfg-summary"><div class="loading"><span class="spinner"></span><span>Đang tải…</span></div></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/admin-config.js"></script>
+</body>
+</html>

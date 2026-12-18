@@ -1,0 +1,5 @@
+.qoder.site
+*.qoder.site
+.qoder/
+.DS_Store
+Thumbs.db
