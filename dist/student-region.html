@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hồ sơ vùng đất, địa danh và bài học Địa lý Việt Nam.">
+  <title>Khám phá vùng đất · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23241a10'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e07a4f' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23f4b34d'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23f4b34d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("geoatlas_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+  <link rel="stylesheet" href="css/geoatlas-style.css">
+  <link rel="stylesheet" href="css/geoatlas-responsive.css">
+</head>
+<body data-page="student-region" data-roles="student" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main" class="shell">
+    <div class="pagehead">
+      <a class="btn ghost sm" id="back-to-map" href="student-map.html">← Quay lại bản đồ</a>
+      <h1 class="mt12">Hồ sơ vùng đất</h1>
+    </div>
+    <section id="region-detail" class="mt16 mb24"><div class="loading" role="status"><span class="spinner"></span>Đang tải hồ sơ vùng…</div></section>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/geoatlas-main.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/modules/geoatlas-map-core.js"></script>
+  <script src="assets/data/province-north.js"></script>
+  <script src="assets/data/province-south.js"></script>
+  <script src="assets/data/geoatlas-province-profiles.js"></script>
+  <script src="js/modules/geoatlas-student-map.js"></script>
+</body>
+</html>

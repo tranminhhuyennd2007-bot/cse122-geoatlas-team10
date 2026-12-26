@@ -113,7 +113,7 @@ Một số API của trình duyệt có thể hoạt động khác nhau khi mở
 ### Cách 2: Chạy bằng Python
 
 ```powershell
-cd "C:\Users\MAI AN\Desktop\918e2a9d"
+cd "C:\Users\Admin\Documents\thuchanhweb\geoatlas"
 python -m http.server 8080 --directory dist
 ```
 
@@ -153,12 +153,12 @@ Lưu ý: ứng dụng mô phỏng xác thực ở phía trình duyệt. Không d
 ## Cấu trúc dự án
 
 ```text
-918e2a9d/
+geoatlas/
 ├── README.md
-├── inspect-attachment.ps1
-├── region-photo-records.json
-├── source-region-photos.py
-├── vibe_images/
+├── geoatlas-photo-inspect.ps1
+├── geoatlas-photo-records.json
+├── geoatlas-photo-source.py
+├── geoatlas-images/
 └── dist/
     ├── 403.html
     ├── 404.html
@@ -176,18 +176,18 @@ Lưu ý: ứng dụng mô phỏng xác thực ở phía trình duyệt. Không d
     │   │   ├── provinces.geojson
     │   │   ├── province-north.js
     │   │   ├── province-south.js
-    │   │   └── province-profiles.js
+    │   │   └── geoatlas-province-profiles.js
     │   ├── images/
     │   │   ├── provinces/
     │   │   └── zones/
     │   ├── audio/
     │   └── vendor/leaflet/
     ├── css/
-    │   ├── style.css
-    │   └── responsive.css
+    │   ├── geoatlas-style.css
+    │   └── geoatlas-responsive.css
     └── js/
         ├── api.js
-        ├── main.js
+        ├── geoatlas-main.js
         └── modules/
 ```
 
@@ -195,10 +195,10 @@ Các tệp chính:
 
 - `dist/assets/data/seed.js`: dữ liệu mẫu, tài khoản, vùng, địa danh, bài học, quiz, bài tập và nhật ký.
 - `dist/js/api.js`: mock API dựa trên `localStorage`.
-- `dist/js/main.js`: session, phân quyền, header, footer, modal, toast, theme và âm thanh.
+- `dist/js/geoatlas-main.js`: session, phân quyền, header, footer, modal, toast, theme và âm thanh.
 - `dist/js/modules/`: xử lý riêng cho từng trang và vai trò.
-- `dist/css/style.css`: giao diện chính.
-- `dist/css/responsive.css`: breakpoint và bố cục trên thiết bị nhỏ.
+- `dist/css/geoatlas-style.css`: giao diện chính.
+- `dist/css/geoatlas-responsive.css`: breakpoint và bố cục trên thiết bị nhỏ.
 
 ## Dữ liệu và lưu trữ
 
@@ -259,9 +259,9 @@ Trang có phân quyền sẽ chuyển hướng sang trang phù hợp vai trò ho
 
 ## Công cụ hỗ trợ tài liệu ảnh
 
-### `source-region-photos.py`
+### `geoatlas-photo-source.py`
 
-Script Python tải ảnh tài liệu cho 9 vùng từ Wikimedia Commons, chuyển sang WebP và ghi metadata nguồn vào `region-photo-records.json`.
+Script Python tải ảnh tài liệu cho 9 vùng từ Wikimedia Commons, chuyển sang WebP và ghi metadata nguồn vào `geoatlas-photo-records.json`.
 
 Script có thể yêu cầu sửa đường dẫn `root` trong file để trỏ tới thư mục dự án hiện tại.
 
@@ -274,22 +274,22 @@ pip install pillow
 Chạy:
 
 ```powershell
-python source-region-photos.py
+python geoatlas-photo-source.py
 ```
 
 Script sẽ tải ảnh kích thước phù hợp, chuyển sang RGB/WebP và kiểm tra kích thước tối thiểu trước khi ghi dữ liệu.
 
-### `inspect-attachment.ps1`
+### `geoatlas-photo-inspect.ps1`
 
 Script PowerShell dùng Windows OCR API để đọc nội dung văn bản trong một tệp ảnh.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\inspect-attachment.ps1 -Path "C:\duong-dan\anh.png"
+powershell -ExecutionPolicy Bypass -File .\geoatlas-photo-inspect.ps1 -Path "C:\duong-dan\anh.png"
 ```
 
 Script yêu cầu Windows hỗ trợ OCR profile ngôn ngữ tương ứng và có thể không chạy trên Linux hoặc macOS.
 
-### `region-photo-records.json`
+### `geoatlas-photo-records.json`
 
 File lưu caption tiếng Việt, tác giả, giấy phép, link nguồn và kích thước ảnh được tạo bởi script Python.
 
@@ -323,7 +323,7 @@ Nếu thay đổi dữ liệu seed, hãy dùng chức năng reset hoặc xóa `g
 ## Hình ảnh và bản quyền
 
 - Cơ sở ảnh cho các vùng trong `dist/assets/images/zones` và ảnh tỉnh trong `dist/assets/images/provinces`.
-- Metadata ảnh tài liệu được lưu trong `region-photo-records.json`.
+- Metadata ảnh tài liệu được lưu trong `geoatlas-photo-records.json`.
 - Mỗi mục ghi tên tác giả, tên file Commons, loại giấy phép và URL giấy phép/nguồn.
 - Khi đưa ứng dụng vào sử dụng công khai, cần kiểm tra lại từng yêu cầu ghi công, điều khoản chia sẻ tương tự và giấy phép của hình ảnh.
 - Dữ liệu ảnh địa lý, tỉnh thành và bản đồ chỉ dùng cho mục đích demo và học tập; không thay thế bản đồ hoặc số liệu hành chính chính thức.

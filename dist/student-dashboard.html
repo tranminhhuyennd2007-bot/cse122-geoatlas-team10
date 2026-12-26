@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard học sinh GeoAtlas – theo dõi hành trình khám phá 9 vùng đất, bài tập sắp tới và kết quả quiz.">
+  <title>Dashboard học sinh · GeoAtlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23241a10'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e07a4f' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23f4b34d'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23f4b34d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,800;1,700&display=swap" rel="stylesheet">
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("geoatlas_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+  <link rel="stylesheet" href="css/geoatlas-style.css">
+  <link rel="stylesheet" href="css/geoatlas-responsive.css">
+</head>
+<body data-page="student-dashboard" data-roles="student" data-buddy>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <main id="main">
+    <div class="shell">
+      <section class="welcome" aria-labelledby="w-greet">
+        <div>
+          <span class="kicker" id="w-kicker">Học sinh</span>
+          <h1 id="w-greet">Chào em!</h1>
+          <p id="w-sub">Đang tải hành trình của em…</p>
+        </div>
+        <div class="w-actions">
+          <a class="btn" href="student-map.html" id="w-cta-map">Tiếp tục hành trình</a>
+          <a class="btn ghost" href="student-quiz.html">Làm quiz</a>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0" aria-label="Thống kê nhanh">
+        <div class="stats" id="dash-stats">
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+          <div><span class="skeleton" style="display:block;height:60px"></span></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="journey-title">
+        <div class="sec-title">
+          <div>
+            <h2 id="journey-title">Hành trình 9 vùng đất</h2>
+            <p id="journey-sub">Mỗi vùng đất là một chặng phiêu lưu cùng Robinson.</p>
+          </div>
+        </div>
+
+        <div class="quest" aria-labelledby="quest-title">
+          <div class="quest-top">
+            <h3 class="quest-title" id="quest-title">Tiến trình thám hiểm</h3>
+            <div class="quest-score">
+              <b id="quest-pct">0%</b>
+              <span>Hoàn thành</span>
+            </div>
+          </div>
+
+          <div class="quest-rail" id="journey-progress" role="progressbar" aria-label="Tiến độ hành trình" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="quest-inner">
+              <i class="quest-fill" id="journey-bar" style="width:0%"></i>
+              <span class="quest-trail" aria-hidden="true"></span>
+            </div>
+            <span class="quest-pin" id="quest-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 105 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </span>
+          </div>
+
+          <ol class="quest-nodes" id="quest-nodes">
+            <li class="qnode is-locked"><span class="qnode-ic"><span class="spinner"></span></span></li>
+          </ol>
+
+          <div class="quest-side">
+            <div class="quest-box">
+              <h4>Nhiệm vụ chính</h4>
+              <ul class="quest-tasks" id="quest-tasks"></ul>
+            </div>
+            <div class="quest-box quest-found">
+              <h4>Địa điểm đã khám phá</h4>
+              <b id="quest-found">0<span>/0</span></b>
+              <p id="quest-found-note">Đang tải…</p>
+              <div class="bar thin ok"><i id="quest-found-bar" style="width:0%"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="journey" id="journey">
+          <div class="loading" style="grid-column:1/-1"><span class="spinner"></span><span>Đang tải hành trình…</span></div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0">
+        <div class="split-wide">
+          <div>
+            <div class="sec-title">
+              <div><h2>Bài tập sắp tới</h2><p>Bài tập đang mở — chú ý các bài sắp hết hạn nhé.</p></div>
+              <a class="small" href="student-submission.html">Xem tất cả →</a>
+            </div>
+            <div id="dash-assignments">
+              <div class="loading"><span class="spinner"></span><span>Đang tải bài tập…</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="sec-title">
+              <div><h2>Quiz gần đây</h2></div>
+              <a class="small" href="student-quiz.html">Làm quiz →</a>
+            </div>
+            <div class="card tight" id="dash-quiz">
+              <div class="loading"><span class="spinner"></span><span>Đang tải kết quả…</span></div>
+            </div>
+            <div class="sec-title mt24">
+              <div><h2>Thông báo</h2></div>
+              <a class="small" href="notifications.html">Tất cả →</a>
+            </div>
+            <div class="nlist" id="dash-notes"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/data/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/geoatlas-main.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/modules/student-dashboard.js"></script>
+</body>
+</html>

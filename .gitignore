@@ -1,0 +1,5 @@
+# Tệp nội bộ của Qoder Sites (không phải mã nguồn web)
+*.qoder.site
+
+# Nháp kiểm thử cục bộ
+_qa/

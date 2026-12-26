@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import quote
 from PIL import Image, ImageOps
 
-root = Path('C:/Users/ADMIN/Documents/Qoder/2026-12-16/5dd6e3e2')
+root = Path('C:/Users/Admin/Documents/thuchanhweb/geoatlas')
 files = {
  'tdmnbb': ('Mu Cang Chai Town - Yen Bai - Vietnam.jpg', 'Thị trấn Mù Cang Chải nhìn từ trên cao'),
  'dbsh': ('Tam Coc taken by Harmony Hiro.jpg', 'Cảnh quan Tam Cốc, Ninh Bình'),
@@ -57,5 +57,5 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
             k,v = job.result(); data[k] = v
         except Exception as exc:
             print(jobs[job], str(exc), flush=True)
-Path('region-photo-records.json').write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+Path('geoatlas-photo-records.json').write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
 assert len(data)==len(files)
