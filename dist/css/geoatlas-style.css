@@ -1142,6 +1142,10 @@ body[data-page="index"] .buddy { bottom: 78px; }
 .lh-scene { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%); overflow: hidden; z-index: -4; animation: lhKen 46s ease-in-out infinite alternate; will-change: transform; }
 .lh-scene picture, .lh-scene img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .lh-scene img { object-fit: cover; object-position: 50% 50%; user-select: none; -webkit-user-drag: none; }
+.lh-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 1.4s ease .2s; pointer-events: none; }
+.lh-scene.has-video .lh-video { opacity: 1; }
+.lh-scene.has-video { animation: none; }
+@media (prefers-reduced-motion: reduce) { .lh-video { display: none; } }
 .lh-sun { position: absolute; left: 66.5%; top: 18.6%; width: 54%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 200, .55) 0%, rgba(255, 205, 125, .34) 9%, rgba(255, 160, 72, .18) 24%, rgba(255, 140, 56, .06) 44%, transparent 64%); mix-blend-mode: screen; pointer-events: none; animation: lhSun 7.5s ease-in-out infinite alternate; }
 .lh-sun::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 226, 170, .22) 0deg 2.2deg, transparent 2.2deg 11deg); -webkit-mask-image: radial-gradient(circle, transparent 0 9%, #000 15%, rgba(0, 0, 0, .5) 34%, transparent 56%); mask-image: radial-gradient(circle, transparent 0 9%, #000 15%, rgba(0, 0, 0, .5) 34%, transparent 56%); animation: lhRays 140s linear infinite; }
 .lh-sun::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, #fff8e2 0%, rgba(255, 238, 190, .92) 34%, rgba(255, 204, 128, 0) 72%); animation: lhCore 5.5s ease-in-out infinite alternate; }

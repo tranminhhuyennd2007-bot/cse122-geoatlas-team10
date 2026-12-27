@@ -413,8 +413,10 @@
       const schematic = islandSchematic(r);
       const read = (atlas.read || []).map(([head, body]) =>
         '<div><dt>' + esc(head) + '</dt><dd>' + esc(body) + '</dd></div>').join('');
-      const scenes = (atlas.scenes || []).map(([title, description], i) =>
-        '<article class="card"><div class="local-atlas-caption"><span class="kicker">Điểm dừng 0' + (i + 1) + '</span><h3>' + esc(title) + '</h3><p>' + esc(description) + '</p></div></article>').join('');
+      const scenes = (atlas.scenes || []).map(([title, description], i) => {
+        const source = 'assets/images/zones/' + r.id + '-atlas-' + (i + 1) + '.webp';
+        return '<article class="card"><a href="' + source + '" target="_blank" rel="noopener" aria-label="Mở tranh ' + esc(title) + ' ở tab mới"><img src="' + source + '" width="500" height="244" loading="lazy" alt="Tranh minh họa AI: ' + esc(title) + '"></a><div class="local-atlas-caption"><span class="kicker">Điểm dừng 0' + (i + 1) + ' · Minh họa AI</span><h3>' + esc(title) + '</h3><p>' + esc(description) + '</p></div></article>';
+      }).join('');
       return '<article class="local-atlas" lang="vi">' +
         '<header class="card local-atlas-lead"><div><span class="kicker">Địa lý biển đảo</span><h2>Khám phá ' + esc(r.short || r.name) + '</h2><p>' + esc(atlas.intro) + '</p><a class="btn sm" href="#island-scenes">Khám phá 3 lát cắt ↓</a></div>' +
         '<figure><img src="assets/images/zones/' + esc(r.id) + '.jpg" width="580" height="326" loading="lazy" alt="Minh họa quần đảo ' + esc(r.short || r.name) + '"><figcaption>Minh họa quần đảo ' + esc(r.short || r.name) + ' · Tranh GeoAtlas</figcaption></figure></header>' +

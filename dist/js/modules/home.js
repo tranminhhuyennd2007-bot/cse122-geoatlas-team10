@@ -6,6 +6,22 @@
   GeoApp.Sound.refresh();
   if (musicButton) musicButton.addEventListener('click', () => GeoApp.Sound.toggle());
 
+  /* Nền hero chiếu video loop; ảnh tĩnh + Ken Burns vẫn là dự phòng khi video không tải được */
+  const heroVideo = document.querySelector('.lh-scene .lh-video');
+  if (heroVideo) {
+    const scene = heroVideo.closest('.lh-scene');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveal = () => { if (!reduce) scene.classList.add('has-video'); };
+    if (heroVideo.readyState >= 2) reveal();
+    else heroVideo.addEventListener('loadeddata', reveal, { once: true });
+    heroVideo.addEventListener('error', () => scene.classList.remove('has-video'));
+    if (!reduce) heroVideo.play().catch(() => { /* trình duyệt chặn tự phát */ });
+    document.addEventListener('visibilitychange', () => {
+      if (reduce || !scene.classList.contains('has-video')) return;
+      if (document.hidden) heroVideo.pause(); else heroVideo.play().catch(() => { /* bỏ qua */ });
+    });
+  }
+
   function fmtTemp(t) { return String(t).replace('.', ',') + '°C'; }
 
   GeoApp.start(async function (ctx) {
