@@ -223,16 +223,76 @@
     });
   }
 
+  /* Nhạc nền sống sót qua lượt chuyển trang: ý định bật/tắt và vị trí phát nằm trong localStorage. */
   const Sound = (() => {
+    const MUSIC_KEY = 'geoatlas_music';
+    const MUSIC_POS_KEY = 'geoatlas_music_pos';
+    const MUSIC_SRC = 'assets/audio/sao-meo-tay-bac.mp3';
     const audio = new Audio();
     audio.preload = 'none';
     audio.loop = true;
     audio.volume = 0.4;
     let requested = false;
     let attempt = 0;
+    let lastSave = 0;
+    let gestureArmed = false;
+    let pendingSeek = false;
+
+    function readPref() { try { return localStorage.getItem(MUSIC_KEY) === '1'; } catch (e) { return false; } }
+    function writePref(on) { try { localStorage.setItem(MUSIC_KEY, on ? '1' : '0'); } catch (e) { /* bộ nhớ đầy */ } }
+    function readPos() {
+      try {
+        const p = parseFloat(localStorage.getItem(MUSIC_POS_KEY));
+        return isFinite(p) && p > 0 ? p : NaN;
+      } catch (e) { return NaN; }
+    }
+
+    function savePos() {
+      if (!requested || !isFinite(audio.currentTime) || audio.currentTime <= 0) return;
+      if (audio.paused && lastSave > 0) return;
+      lastSave = Date.now();
+      try { localStorage.setItem(MUSIC_POS_KEY, String(Math.round(audio.currentTime * 100) / 100)); } catch (e) { /* bỏ qua */ }
+    }
+
+    /* Trang mới tải lại từ đầu nên nhảy đúng chỗ trang cũ dừng trước khi phát, tránh nghe lại từ giây 0. */
+    function resumePos() {
+      if (!pendingSeek) return;
+      const d = audio.duration;
+      const p = readPos();
+      if (!isFinite(p)) { pendingSeek = false; return; }
+      if (!isFinite(d) || d <= 0) return;
+      pendingSeek = false;
+      try { audio.currentTime = p % d; } catch (e) { /* tệp chưa seekable */ }
+    }
+
+    function ensureSrc() {
+      if (!audio.getAttribute('src')) {
+        audio.preload = 'auto';
+        audio.src = MUSIC_SRC;
+      }
+    }
+
+    function play() {
+      ensureSrc();
+      resumePos();
+      return audio.play();
+    }
+
+    /* Autoplay bị chặn khi sang trang mới thì giữ nguyên ý định bật và tự phát ở cú chạm/phím đầu tiên. */
+    function armGesture() {
+      if (gestureArmed) return;
+      gestureArmed = true;
+      const events = ['pointerdown', 'click', 'keydown', 'touchstart'];
+      const wake = () => {
+        events.forEach((ev) => window.removeEventListener(ev, wake, true));
+        gestureArmed = false;
+        if (readPref() && audio.paused) play().catch(() => { /* trình duyệt vẫn chặn */ });
+      };
+      events.forEach((ev) => window.addEventListener(ev, wake, true));
+    }
 
     function refresh() {
-      const on = !audio.paused;
+      const on = requested;
       document.querySelectorAll('[data-sound-toggle], #lh-music-toggle').forEach((button) => {
         const label = on ? 'Tắt nhạc nền' : 'Bật nhạc nền';
         button.innerHTML = icon(on ? 'volume' : 'volumeX');
@@ -250,35 +310,72 @@
     async function set(enabled) {
       const current = ++attempt;
       requested = enabled;
+      writePref(enabled);
       if (!enabled) {
+        pendingSeek = false;
         audio.pause();
+        try { localStorage.removeItem(MUSIC_POS_KEY); } catch (e) { /* bỏ qua */ }
         refresh();
         return;
       }
-      if (!audio.getAttribute('src')) audio.src = 'assets/audio/sao-meo-tay-bac.mp3';
       try {
-        await audio.play();
+        await play();
       } catch (error) {
         if (current !== attempt) return;
-        requested = false;
-        audio.pause();
-        toast('Không phát được nhạc nền', 'Hãy bấm nút loa để thử lại.', 'info');
+        armGesture();
       }
       if (current === attempt) refresh();
     }
 
-    audio.addEventListener('playing', refresh);
-    audio.addEventListener('pause', refresh);
+    function boot() {
+      requested = readPref();
+      if (requested) {
+        pendingSeek = isFinite(readPos());
+        ensureSrc();
+        play().catch(() => armGesture());
+      }
+      refresh();
+    }
+
+    audio.addEventListener('loadedmetadata', resumePos);
+    audio.addEventListener('playing', () => {
+      resumePos();
+      savePos();
+      refresh();
+    });
+    audio.addEventListener('pause', () => {
+      if (!requested || !isFinite(audio.currentTime) || audio.currentTime <= 0) return;
+      lastSave = Date.now();
+      try { localStorage.setItem(MUSIC_POS_KEY, String(Math.round(audio.currentTime * 100) / 100)); } catch (e) { /* bỏ qua */ }
+    });
+    audio.addEventListener('timeupdate', () => { if (Date.now() - lastSave > 500) savePos(); });
     audio.addEventListener('error', () => {
       if (!requested) return;
       requested = false;
+      pendingSeek = false;
       ++attempt;
+      writePref(false);
       audio.removeAttribute('src');
       audio.load();
       refresh();
       toast('Không tải được nhạc nền', 'Hãy bấm nút loa để thử lại.', 'info');
     });
-    return { refresh, set, toggle() { return set(!requested); } };
+
+    /* Lưu chính xác vị trí phát ngay trước khi chuyển trang để trang kế tiếp nối liền mạch. */
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a && requested && !audio.paused) savePos();
+    }, true);
+    /* Chỉ tab đang nhìn thấy phát nhạc, nên mở nhiều tab không bị hai lớp nhạc chồng nhau. */
+    document.addEventListener('visibilitychange', () => {
+      if (!requested) return;
+      if (document.hidden) { savePos(); audio.pause(); }
+      else play().catch(() => armGesture());
+    });
+    window.addEventListener('beforeunload', savePos);
+    window.addEventListener('pagehide', savePos);
+
+    return { refresh, set, boot, toggle() { return set(!requested); } };
   })();
 
   /* --------------------------- NỀN RỪNG ĐỘNG (toàn trang) --------------------------- */
@@ -549,7 +646,7 @@
         const key = input.dataset.fx;
         const meta = FX_CONTROLS.filter((c) => c.key === key)[0];
         input.checked = !!pref[key];
-        input.disabled = key === 'on' ? false : (!pref.on || (meta && meta.seasonal && pref.auto));
+        input.disabled = key === 'on' ? false : !pref.on;
         const row = input.closest('[data-fx-row]');
         if (row) row.classList.toggle('dim', input.disabled);
       });
@@ -714,6 +811,8 @@
       '<a class="brand" href="' + (user ? HOME_BY_ROLE[role] : 'index.html') + '" aria-label="GeoAtlas – Trang chủ"><span class="bell" aria-hidden="true"></span><span><b>GEOATLAS</b><small>Robinson &amp; Friday</small></span></a>' +
       '<nav class="nav" aria-label="Điều hướng chính">' + navHtml + '</nav>' +
       '<div class="acct">' + acct + '</div></div>';
+    const oldHeader = document.querySelector('header.top');
+    if (oldHeader) oldHeader.remove();
     document.body.insertBefore(header, document.body.firstChild);
     Sound.refresh();
     document.querySelectorAll('[data-sound-toggle]').forEach((b) => b.addEventListener('click', () => Sound.toggle()));
@@ -727,6 +826,8 @@
   }
 
   function renderFooter() {
+    const oldFooter = document.querySelector('footer.foot');
+    if (oldFooter) oldFooter.remove();
     if (document.body.dataset.noFooter !== undefined) return;
     const f = document.createElement('footer');
     f.className = 'foot';
@@ -736,7 +837,7 @@
       '<div><h4>Khám phá</h4><a href="visitor-preview.html">Bản đồ mẫu</a><a href="hanh-trinh.html">9 vùng đất</a><a href="hanh-trinh.html#cach-hoc">Cách học</a><a href="register.html">Tạo tài khoản</a></div>' +
       '<div><h4>Vai trò</h4><a href="login.html">Học sinh</a><a href="login.html">Giáo viên</a><a href="login.html">Quản trị viên</a><a href="login.html">Đăng nhập</a></div>' +
       '<div><h4>Hỗ trợ</h4><a href="forgot-password.html">Quên mật khẩu</a><a href="settings.html">Cài đặt</a><a href="notifications.html">Thông báo</a><a href="403.html">Trang 403</a></div>' +
-      '</div><div class="bottom"><span>© 2026 GeoAtlas · Đồ án học phần CSE122 — Trần Minh Huyền (2551271165)</span><span>Dữ liệu địa lý mang tính minh họa phục vụ học tập.</span></div></div>';
+      '</div><div class="bottom"><span>© 2026 GeoAtlas · Đồ án học phần CSE122 — Nhóm 10 Ngoan-Xinh-Yêu</span><span>Dữ liệu địa lý mang tính minh họa phục vụ học tập.</span></div></div>';
     document.body.appendChild(f);
   }
 
@@ -761,7 +862,9 @@
     }
   };
   function renderBuddy() {
-    if (!document.body.hasAttribute('data-buddy') || document.getElementById('buddy')) return;
+    const oldBuddy = document.getElementById('buddy');
+    if (!document.body.hasAttribute('data-buddy')) { if (oldBuddy) oldBuddy.remove(); return; }
+    if (oldBuddy) return;
     const b = document.createElement('div');
     b.id = 'buddy'; b.className = 'buddy'; b.setAttribute('aria-live', 'polite');
     b.innerHTML = '<div class="bubble"></div>' +
@@ -810,16 +913,191 @@
     }
   }
 
+  /* --------------------------- ROUTER (CHUYỂN CẢNH KHÔNG RELOAD) --------------------------- */
+  const Router = (() => {
+    const CORE_SCRIPTS = /(^|\/)(seed|api|geoatlas-main)\.js(\?|$)/i;
+    const BODY_ATTRS = ['data-page', 'data-roles', 'data-buddy', 'data-no-footer', 'class'];
+    let navigating = false;
+
+    function isInternalHtml(url) {
+      if (!url || url.origin !== location.origin) return false;
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+      const p = url.pathname || '';
+      return p.endsWith('.html') || p.endsWith('/');
+    }
+
+    function syncHead(doc) {
+      document.title = doc.title || document.title;
+      // Thêm stylesheet mới nếu trang đích cần (ví dụ leaflet.css)
+      doc.querySelectorAll('link[rel="stylesheet"][href]').forEach((lnk) => {
+        const href = lnk.getAttribute('href');
+        if (!href) return;
+        const abs = new URL(href, location.href).href;
+        const exists = Array.from(document.querySelectorAll('link[rel="stylesheet"][href]'))
+          .some((el) => el.href === abs);
+        if (!exists) {
+          const copy = document.createElement('link');
+          copy.rel = 'stylesheet';
+          copy.href = href;
+          document.head.appendChild(copy);
+        }
+      });
+    }
+
+    function syncBodyAttrs(doc) {
+      BODY_ATTRS.forEach((attr) => {
+        if (doc.body.hasAttribute(attr)) document.body.setAttribute(attr, doc.body.getAttribute(attr));
+        else document.body.removeAttribute(attr);
+      });
+    }
+
+    function loadScript(el) {
+      return new Promise((resolve) => {
+        const src = el.getAttribute('src');
+        if (src) {
+          if (CORE_SCRIPTS.test(src)) { resolve(); return; }
+          const s = document.createElement('script');
+          // Gắn tham số nhỏ để trình duyệt chạy lại module của trang mới
+          const sep = src.includes('?') ? '&' : '?';
+          s.src = /vendor\//i.test(src) ? src : src + sep + '_ga=' + Date.now();
+          s.onload = () => resolve();
+          s.onerror = () => resolve();
+          document.body.appendChild(s);
+          return;
+        }
+        // Inline script không phải core
+        const code = el.textContent || '';
+        if (code.trim()) {
+          try {
+            const s = document.createElement('script');
+            s.textContent = code;
+            document.body.appendChild(s);
+            s.remove();
+          } catch (e) { console.error(e); }
+        }
+        resolve();
+      });
+    }
+
+    async function runPageScripts(doc) {
+      // Dọn các script module cũ do Router gắn vào
+      document.querySelectorAll('script[data-ga-dyn]').forEach((el) => el.remove());
+      const scripts = Array.from(doc.querySelectorAll('body script, head script'))
+        .filter((el) => {
+          const src = el.getAttribute('src');
+          if (src) return !CORE_SCRIPTS.test(src);
+          return !/geoatlas_theme/.test(el.textContent || '');
+        });
+      for (const el of scripts) {
+        const before = document.body.children.length;
+        await loadScript(el);
+        if (document.body.children.length > before) {
+          const last = document.body.lastElementChild;
+          if (last && last.tagName === 'SCRIPT') last.setAttribute('data-ga-dyn', '1');
+        }
+      }
+    }
+
+    async function navigate(href, opts) {
+      const o = opts || {};
+      let target;
+      try { target = new URL(href, location.href); } catch (e) { location.href = href; return; }
+      if (!isInternalHtml(target)) { location.href = href; return; }
+      if (target.pathname === location.pathname && target.search === location.search) {
+        if (target.hash) {
+          const el = document.querySelector(target.hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+        return;
+      }
+      if (navigating) return;
+      navigating = true;
+
+      const main = document.querySelector('main#main') || document.querySelector('main');
+      if (main) main.classList.add('ga-page-leaving');
+
+      let html = null;
+      try {
+        const res = await fetch(target.href, { credentials: 'same-origin' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        html = await res.text();
+      } catch (e) {
+        // Fallback an toàn nếu chạy qua file:// hoặc lỗi mạng
+        location.href = target.href;
+        return;
+      }
+
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const nextMain = doc.querySelector('main#main') || doc.querySelector('main');
+      if (!main || !nextMain) {
+        location.href = target.href;
+        return;
+      }
+
+      // Chờ hiệu ứng mờ dần kết thúc (ngắn gọn, mượt mà)
+      await new Promise((r) => setTimeout(r, 180));
+
+      closeModal();
+      syncHead(doc);
+      syncBodyAttrs(doc);
+      main.innerHTML = nextMain.innerHTML;
+      main.className = nextMain.className || '';
+      if (!o.skipPush) history.pushState({ gaUrl: target.href }, '', target.href);
+
+      // Chạy script của trang mới (trong đó GeoApp.start sẽ tự render header/footer/buddy mới)
+      await runPageScripts(doc);
+
+      if (target.hash) {
+        const el = document.querySelector(target.hash);
+        if (el) el.scrollIntoView({ behavior: 'auto' });
+        else window.scrollTo(0, 0);
+      } else {
+        window.scrollTo(0, 0);
+      }
+
+      main.classList.remove('ga-page-leaving');
+      main.classList.add('ga-page-entering');
+      setTimeout(() => main.classList.remove('ga-page-entering'), 380);
+      Sound.refresh();
+      navigating = false;
+    }
+
+    function boot() {
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        if (a.hasAttribute('download') || (a.getAttribute('target') && a.getAttribute('target') !== '_self')) return;
+        const raw = a.getAttribute('href') || '';
+        if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('javascript:')) return;
+        let url;
+        try { url = new URL(a.href, location.href); } catch (err) { return; }
+        if (!isInternalHtml(url)) return;
+        e.preventDefault();
+        navigate(url.href);
+      });
+
+      window.addEventListener('popstate', () => {
+        navigate(location.href, { skipPush: true });
+      });
+    }
+
+    return { navigate, boot };
+  })();
+
   window.GeoApp = {
     icon, esc, norm, initials, param, debounce, fmtDate, fmtDateTime, fmtTime, timeAgo, deadlineInfo, statusPill,
     ROLE_NAME, HOME_BY_ROLE,
     toast, modal, closeModal, confirm,
     session: { get: getSession, set: setSession, clear: clearSession },
-    logout, applyTheme, setTheme, Sound, Buddy, Weather, seasonOf, start
+    logout, applyTheme, setTheme, Sound, Buddy, Weather, Router, seasonOf, start
   };
 
   // Trang xác thực (login/forgot-password) không gọi GeoApp.start vẫn có nền rừng và giao diện đã lưu
   applyTheme();
   renderForestBackdrop();
   Weather.boot();
+  Sound.boot();
+  Router.boot();
 })();

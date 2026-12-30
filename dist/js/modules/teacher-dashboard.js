@@ -65,10 +65,20 @@
       }).join('') + (pending.length > 5 ? '<p class="small muted" style="margin:4px 0 0">Còn ' + (pending.length - 5) + ' bài khác — <a href="teacher-assignment.html?tab=grade">xem tất cả</a>.</p>' : '');
     }
 
-    /* ---- Hoạt động gần đây ---- */
-    const logs = auditLogs.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 8);
-    const actIcon = (act) => /Đăng nhập|Đăng xuất/.test(act) ? 'login' : /Nộp/.test(act) ? 'send' : /Chấm|Trả/.test(act) ? 'award' : /quiz|Quiz/.test(act) ? 'quiz' : /khóa|mở khóa/i.test(act) ? 'unlock' : /Tạo|Thêm/.test(act) ? 'plus' : /Sửa|Cập nhật/.test(act) ? 'edit' : /Xóa/.test(act) ? 'trash' : 'activity';
-    $('t-activity').innerHTML = logs.length ? logs.map((l) => '<div class="tl-item"><span class="tdot">' + IC(actIcon(l.action || '')) + '</span><div class="grow"><b>' + esc(l.userName || 'Khách') + ' <span class="t-sand" style="font-weight:700">· ' + esc(l.action || '') + '</span></b><span>' + esc(l.detail || '') + '</span></div><time>' + esc(GeoApp.timeAgo(l.createdAt)) + '</time></div>').join('') : '<div class="small muted">Chưa có hoạt động nào.</div>';
+    /* ---- Hoạt động học tập gần đây của học sinh (không hiện đăng nhập/đăng xuất hay quyền quản trị) ---- */
+    const studentIds = new Set(students.map((s) => s.id));
+    const logs = auditLogs
+      .filter((l) => {
+        if (!l || l.userId === user.id) return false;
+        const isStudent = studentIds.has(l.userId);
+        const isLearningAction = /Nộp|quiz|Quiz|Học|Hoàn thành|Bài/i.test(l.action || '');
+        const isAuthAction = /Đăng nhập|Đăng xuất|Đăng ký|khóa|mở khóa|Soạn/i.test(l.action || '');
+        return isStudent && isLearningAction && !isAuthAction;
+      })
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+      .slice(0, 8);
+    const actIcon = (act) => /Nộp/.test(act) ? 'send' : /quiz|Quiz/.test(act) ? 'quiz' : /Học|Bài/.test(act) ? 'book' : 'activity';
+    $('t-activity').innerHTML = logs.length ? logs.map((l) => '<div class="tl-item"><span class="tdot">' + IC(actIcon(l.action || '')) + '</span><div class="grow"><b>' + esc(l.userName || 'Học sinh') + ' <span class="t-sand" style="font-weight:700">· ' + esc(l.action || '') + '</span></b><span>' + esc(l.detail || '') + '</span></div><time>' + esc(GeoApp.timeAgo(l.createdAt)) + '</time></div>').join('') : '<div class="small muted">Chưa có hoạt động học tập hay nộp bài nào của học sinh.</div>';
 
     /* ---- Học sinh nổi bật ---- */
     const perStudent = {};

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoAtlas – Robinson và bài học địa lý Việt Nam</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23241a10'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e07a4f' stroke-width='5'/%3E%3Ccircle cx='32' cy='34' r='8' fill='%23f4b34d'/%3E%3Ccircle cx='44' cy='14' r='5' fill='%23f4b34d'/%3E%3C/svg%3E">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0a06;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    }
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    #global-music-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 15, 10, 0.68);
+      color: #f8f3e6;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.25s ease,
+                  border-color 0.25s ease;
+    }
+    #global-music-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(244, 179, 77, 0.28);
+      border-color: rgba(244, 179, 77, 0.75);
+    }
+    #global-music-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+    #global-music-btn.is-playing {
+      border-color: rgba(244, 179, 77, 0.65);
+      color: #ffe3a3;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="app-frame" src="index.html" title="GeoAtlas" allow="autoplay; fullscreen"></iframe>
+
+  <audio id="global-bgm" src="assets/audio/sao-meo-tay-bac.mp3" loop preload="auto"></audio>
+
+  <button id="global-music-btn" type="button" aria-pressed="false" title="Bật/tắt nhạc nền liên tục">
+    <span id="global-music-icon">🔇</span>
+    <span id="global-music-label">Bật nhạc nền</span>
+  </button>
+
+  <script>
+    (function () {
+      const MUSIC_KEY = "geoatlas_music";
+      const audio = document.getElementById("global-bgm");
+      const btn = document.getElementById("global-music-btn");
+      const icon = document.getElementById("global-music-icon");
+      const label = document.getElementById("global-music-label");
+      const frame = document.getElementById("app-frame");
+
+      audio.volume = 0.4;
+
+      function updateUI(playing) {
+        btn.classList.toggle("is-playing", playing);
+        btn.setAttribute("aria-pressed", playing ? "true" : "false");
+        icon.textContent = playing ? "🔊" : "🔇";
+        label.textContent = playing ? "Đang phát nhạc" : "Bật nhạc nền";
+      }
+
+      function savePref(on) {
+        try { localStorage.setItem(MUSIC_KEY, on ? "1" : "0"); } catch (e) {}
+      }
+
+      function readPref() {
+        try { return localStorage.getItem(MUSIC_KEY) === "1"; } catch (e) { return false; }
+      }
+
+      function playMusic() {
+        savePref(true);
+        audio.play().then(() => updateUI(true)).catch(() => updateUI(false));
+      }
+
+      function pauseMusic() {
+        savePref(false);
+        audio.pause();
+        updateUI(false);
+      }
+
+      function toggleMusic() {
+        if (audio.paused) {
+          playMusic();
+        } else {
+          pauseMusic();
+        }
+      }
+
+      btn.addEventListener("click", toggleMusic);
+
+      // Update parent tab title to match the active page inside the iframe
+      frame.addEventListener("load", () => {
+        try {
+          if (frame.contentDocument && frame.contentDocument.title) {
+            document.title = frame.contentDocument.title;
+          }
+        } catch (e) {}
+      });
+
+      // Allow pages inside the iframe to control the persistent audio
+      window.addEventListener("message", (event) => {
+        if (!event.data || typeof event.data !== "object") return;
+        if (event.data.type === "geoatlas-music-toggle") {
+          toggleMusic();
+        } else if (event.data.type === "geoatlas-music-play") {
+          playMusic();
+        } else if (event.data.type === "geoatlas-music-pause") {
+          pauseMusic();
+        }
+      });
+
+      // Auto-start if user previously enabled music, once a gesture occurs
+      if (readPref()) {
+        audio.play().then(() => updateUI(true)).catch(() => {
+          const resume = () => {
+            if (readPref() && audio.paused) playMusic();
+            document.removeEventListener("pointerdown", resume);
+            document.removeEventListener("keydown", resume);
+          };
+          document.addEventListener("pointerdown", resume, { once: true });
+          document.addEventListener("keydown", resume, { once: true });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

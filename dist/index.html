@@ -12,6 +12,7 @@
   <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("geoatlas_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
   <link rel="stylesheet" href="css/geoatlas-style.css">
   <link rel="stylesheet" href="css/geoatlas-responsive.css">
+  <link rel="stylesheet" href="css/geoatlas-intro.css">
 </head>
 <body data-page="index" data-no-footer>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
@@ -52,8 +53,8 @@
             <span class="lh-word"><b>Geo<em>Atlas</em></b><small>Atlas Địa lý Việt Nam tương tác</small></span>
           </a>
           <div class="lh-top-actions">
+            <button type="button" class="lh-toplink" id="lh-replay-intro">Xem intro</button>
             <a class="lh-toplink" id="lh-login" href="login.html">Đăng nhập</a>
-            <button type="button" class="lh-sound" id="lh-music-toggle" aria-label="Nhạc nền sáo Mèo Tây Bắc" aria-pressed="false" title="Bật nhạc nền"><span data-ic="volumeX" aria-hidden="true"></span></button>
           </div>
         </header>
         <div class="lh-center">
@@ -70,9 +71,40 @@
     </section>
   </main>
 
+  <div class="gi-overlay" id="geoatlas-intro" aria-label="Video giới thiệu GeoAtlas">
+    <video class="gi-video" id="gi-video" autoplay muted playsinline preload="auto">
+      <source src="assets/videos/kling-explorer.mp4" type="video/mp4">
+    </video>
+    <div class="gi-scene gi-scene-1" id="gi-scene-1">
+      <img src="assets/images/intro-forest.jpg" alt="Băng qua rừng nhiệt đới Việt Nam">
+    </div>
+    <div class="gi-scene gi-scene-2" id="gi-scene-2">
+      <img src="assets/images/intro-stream.jpg" alt="Bơi qua suối trong vắt">
+    </div>
+    <div class="gi-scene gi-scene-3" id="gi-scene-3">
+      <img src="assets/images/intro-mountain.jpg" alt="Leo lên đỉnh núi cao">
+    </div>
+    <div class="gi-vignette" aria-hidden="true"></div>
+    <canvas class="gi-particles" id="gi-particles" aria-hidden="true"></canvas>
+    <div class="gi-flash" id="gi-flash" aria-hidden="true"></div>
+    <div class="gi-bar gi-bar-top" aria-hidden="true"></div>
+    <div class="gi-bar gi-bar-bottom" aria-hidden="true"></div>
+    <div class="gi-caption" id="gi-caption">
+      <div class="gi-tag" id="gi-tag"></div>
+      <div class="gi-text" id="gi-text"></div>
+    </div>
+    <div class="gi-controls">
+      <button type="button" class="gi-btn" id="gi-mute">🔊 Tắt tiếng</button>
+      <button type="button" class="gi-btn" id="gi-replay">↺ Phát lại</button>
+      <button type="button" class="gi-btn" id="gi-skip">Bỏ qua intro →</button>
+    </div>
+    <div class="gi-progress"><div class="gi-progress-fill" id="gi-progress-fill"></div></div>
+  </div>
+
   <script src="assets/data/seed.js"></script>
   <script src="js/api.js"></script>
   <script src="js/geoatlas-main.js"></script>
   <script src="js/modules/home.js"></script>
+  <script src="js/modules/intro.js"></script>
 </body>
 </html>
